@@ -2,7 +2,7 @@
 // Estrategia: Network First con fallback a cache
 // Cada vez que hay internet, carga la version mas reciente automaticamente
 
-const CACHE = 'crm-jorge-v6'; // subir el numero en cada cambio de este archivo
+const CACHE = 'crm-jorge-v8'; // subir el numero en cada cambio de este archivo
 const ARCHIVOS = [
   '/CRM-Jorge/',
   '/CRM-Jorge/index.html',

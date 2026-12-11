@@ -4,7 +4,7 @@
 
 // Version de la app: actualizar en CADA entrega para poder verificar
 // que version tiene cargada cada dispositivo (login y Config > Debug)
-var VERSION='9.26 - 25/11/2026';
+var VERSION='10.1 - 10/12/2026';
 
 var ET=['Nuevo Prospecto','Contactado','Propuesta Enviada','Sin Respuesta','Negociacion','Cliente Activo'];
 var SA=['No Le Interesa','Perdido'];
@@ -27,47 +27,51 @@ var ARG_BARRIOS=['Alberdi','Alta Cordoba','Altamira','Altos de la Quintas','Arg�
 
 var CFG={msgPedido:'Hola {nombre}! Te escribo de parte de Sei Tu Helados. Nos podés pasar el pedido de {negocio}? Gracias!',barrios:['Nueva Cordoba','Cofico','Alta Cordoba','Alberdi','General Paz','Cerro de las Rosas','Urca','Villa Belgrano','Centro','Otro'],tipos:['Kiosco/Drugs/Almacén','Autoservicio','Supermercado','Minimercado','Mayorista','Bar/Resto','Parrilla','Cafeteria','Heladeria','Panaderia','Confiteria','Rotiseria','Estacion de servicio','Club/Escuela','Salón/Catering','Camping','Hotel','Hostel','Complejo turistico','Balneario','Distribuidor','Farmacia','Otro'],marcas:['Frare','Bambi','Ugarte','Propio','Otro'],razones:['Sin plata','Freezer lleno','Freezer roto','Sin tiempo','Sin interes','Precio','Otro'],fuentes:['Redes Sociales','WhatsApp','Referido','Prospeccion directa','Franquicia'],tiposProducto:['Helados','Panificacion','Fiambres y quesos','Bebidas','Congelados','Almacen','Golosinas','Lacteos','Otros'],msgs:Object.assign({},MD)};
 var PRODUCTOS_DEF=[
-  {id:'i01',n:'P de Agua',u:'caja x36',p:19758,linea:'Impulsivos',sab:[{s:'Frutilla',a:'paf'},{s:'Uva',a:'pau'},{s:'Limon',a:'pa limon'}]},
-  {id:'i02',n:'P Picolle / Seitufan',u:'caja x24',p:15031,linea:'Impulsivos',sab:[{s:'Frutilla',a:'piccole fru'},{s:'Anana',a:'piccole anana'},{s:'Naranja',a:'piccole nar'}]},
-  {id:'i03',n:'Frutifrozen',u:'caja x24',p:21473,linea:'Impulsivos',sab:[{s:'Frutilla',a:'pal frutifrocen'}]},
-  {id:'i04',n:'Palito Crema',u:'caja x24',p:17556,linea:'Impulsivos',sab:[{s:'Chocolate',a:'pal crema choco'},{s:'Super Crema',a:'pal crema super'},{s:'Frutilla',a:'pal crema fru'}]},
-  {id:'i05',n:'P Granizado',u:'caja x24',p:20050,linea:'Impulsivos',sab:[{s:'Americana',a:'pal granizado'}]},
-  {id:'i06',n:'P Light Funcion',u:'caja x24',p:33827,linea:'Impulsivos',sab:[{s:'',a:'pal light'}]},
-  {id:'i07',n:'P Bombon',u:'caja x24',p:26134,linea:'Impulsivos',sab:[{s:'',a:'pal bmb'}]},
-  {id:'i08',n:'P Bombon Croc',u:'caja x24',p:27623,linea:'Impulsivos',sab:[{s:'',a:'pal bmb croc'}]},
-  {id:'i09',n:'Copa x 220',u:'caja x12',p:25143,linea:'Impulsivos',sab:[{s:'Frutilla',a:'copa 220 fru'},{s:'Cookie',a:'copa 220 cookie'},{s:'Almendras',a:'copa 220 almendras'},{s:'Blanco DDL',a:'copa 220 blanco'}]},
-  {id:'i10',n:'Copita x 110',u:'caja x24',p:26286,linea:'Impulsivos',sab:[{s:'',a:'copita 110'}]},
-  {id:'i11',n:'Cono Tu (Flama)',u:'caja x14',p:28035,linea:'Impulsivos',sab:[{s:'Dulce de Leche',a:'cono tu ddl'},{s:'Americana',a:'cono tu amer'}]},
-  {id:'i12',n:'Pack Bomboncitos',u:'caja x8',p:48874,linea:'Impulsivos',sab:[{s:'Surtido',a:'bombocito surtido'},{s:'Americana',a:'bombocito amer'},{s:'Dulce de Leche',a:'bombocito ddl'},{s:'Menta',a:'bombocito menta'},{s:'Pistacho',a:'bombocito pistacho'}]},
-  {id:'i13',n:'Carita',u:'caja x20',p:20007,linea:'Impulsivos',sab:[{s:'Crema del Cielo',a:'carita cielo'},{s:'Frutilla',a:'carita frut'},{s:'Americana',a:'carita amer'},{s:'Dulce de Leche',a:'carita ddl'}]},
-  {id:'i14',n:'Sei Bom',u:'caja x16',p:27623,linea:'Impulsivos',sab:[{s:'Blanco',a:'pal seibom blanco'},{s:'Almendras',a:'pal seibom almendras'},{s:'Cookie',a:'pal seibom cookie'}]},
-  {id:'i15',n:'Sei Bom Pistacho',u:'caja x14',p:42765,linea:'Impulsivos',sab:[{s:'',a:'pal seibom pistacho'}]},
-  {id:'i16',n:'Frisky / Palito Extra Acido',u:'caja x24',p:19314,linea:'Impulsivos',sab:[{s:'',a:'pal acid'}]},
-  {id:'p01',n:'Pack Almendrado x8',u:'caja x6',p:50759,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'',a:'almendrado'}]},
-  {id:'p02',n:'Pack Tricolor x8',u:'caja x6',p:50759,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'',a:'tricolor'}]},
-  {id:'p03',n:'Pack Suizo x8',u:'caja x6',p:57130,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'',a:'suizo'}]},
-  {id:'p04',n:'Pack Escoces Cla y Nev x8',u:'caja x6',p:63529,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'',a:'escoces cla y nev'}]},
-  {id:'p05',n:'Pack Escoces Pistacho x8',u:'caja x6',p:63529,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'',a:'escoces pistacho'}]},
-  {id:'p06',n:'Mini Torta Cookies x8',u:'caja x6',p:64706,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'',a:'mini torta cookies'}]},
-  {id:'p07',n:'Pack Alfajor x8',u:'caja x6',p:63529,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'Clasico',a:'alfajor clasico'},{s:'Blanco',a:'alfajor blanco'}]},
-  {id:'p08',n:'Pack Alfajor Seichoc x8',u:'caja x6',p:85401,fr:6,fu:'caja x8',linea:'Postres',sab:[{s:'',a:'alfajor seichoc'}]},
-  {id:'p10',n:'Pack Tricolor Diet Fun',u:'caja x6',p:79044,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'',a:'tricolor diet'}]},
-  {id:'p11',n:'Torta Isabella / Cookies',u:'caja x8',p:61777,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Frutilla y Vainilla',a:'torta isabella fru'},{s:'Chocolate y Vainilla',a:'torta isabella choco'},{s:'Cookies',a:'torta cookies'}]},
-  {id:'p12',n:'Torta Bombon / Lemon Pie',u:'caja x6',p:61777,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Bombon',a:'torta bombon'},{s:'Lemon Pie',a:'torta lemon pie'}]},
-  {id:'p13',n:'Pack 0,750 Lts',u:'caja x6',p:48324,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Choc y Vainilla',a:'pote choco vain'},{s:'Frutilla y Americana',a:'pote fru amer'},{s:'Choc y DDL',a:'pote choco ddl'},{s:'Limon',a:'pote limon'},{s:'Pistacho y Choc',a:'pote pist choco'}]},
-  {id:'p14',n:'Pack Cookies Premium 0,750 Lts',u:'caja x8',p:48324,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Frutilla a la Crema',a:'premium fru'},{s:'Super Chocolate',a:'premium choco'},{s:'DDL Granizado',a:'premium ddl'},{s:'Crema Cookies con DDL',a:'premium cookies'}]},
-  {id:'p15',n:'Pack Pote Dubai 360cc',u:'caja x8',p:54337,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Pistacho y Chocolate',a:'pote dubai'}]},
-  {id:'p16',n:'Pack 0,750 Lts Vegano',u:'caja x12',p:36256,fr:12,fu:'unidad',linea:'Postres',sab:[{s:'Choc con Almendras y Vainilla',a:'pote vegano'}]},
-  {id:'p17',n:'Pack Pote Cormillot 360cc',u:'caja x6',p:58684,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Frutilla y Vainilla',a:'cormillot fru'},{s:'Chocolate y Vainilla',a:'cormillot choco'}]},
-  {id:'p18',n:'Baldes x3 Lt',u:'unidad',p:11508,linea:'Postres',sab:[{s:'Americana',a:'balde3 amer'},{s:'DDL',a:'balde3 ddl'},{s:'Chocolate',a:'balde3 choco'},{s:'Frutilla',a:'balde3 fru'},{s:'Banana',a:'balde3 banana'},{s:'Flan',a:'balde3 flan'},{s:'Granizado',a:'balde3 granizado'},{s:'Tramontana',a:'balde3 tramontana'},{s:'Tiramisu',a:'balde3 tiramisu'}]},
-  {id:'p19',n:'Baldes x5 Lt',u:'unidad',p:16180,linea:'Postres',sab:[{s:'Americana',a:'balde5 amer'},{s:'DDL',a:'balde5 ddl'},{s:'Chocolate',a:'balde5 choco'},{s:'Frutilla',a:'balde5 fru'},{s:'Banana',a:'balde5 banana'},{s:'Flan',a:'balde5 flan'},{s:'Granizado',a:'balde5 granizado'}]},
-  {id:'p23',n:'Pote Arandanos Banados x12',u:'caja x12',p:68089,fr:12,fu:'unidad',linea:'Impulsivos',sab:[{s:'',a:'arandano'}]},
-  {id:'p20',n:'Pote Frambuesas Banadas x12',u:'caja x12',p:76429,fr:12,fu:'unidad',linea:'Impulsivos',sab:[{s:'',a:'frambuesa'}]},
-  {id:'p21',n:'Baldes x2 Lt',u:'unidad',p:11509,linea:'Postres',sab:[{s:'Pistacho',a:'balde2 pistacho'},{s:'Flan',a:'balde2 flan'},{s:'Crema Cookies',a:'balde2 cookies'}]},
-  {id:'l01',n:'Lata Comun',u:'lata',p:40699,linea:'Granel',sab:[{s:'Chocolate',a:'lata comun choco'},{s:'Dulce de Leche',a:'lata comun ddl'},{s:'Frutilla',a:'lata comun fru'},{s:'Americana',a:'lata comun amer'},{s:'Vainilla',a:'lata comun vain'}]},
-  {id:'l02',n:'Lata Especial',u:'lata',p:46303,linea:'Granel',sab:[{s:'Granizado',a:'lata esp granizado'},{s:'Tramontana',a:'lata esp tramontana'},{s:'Flan',a:'lata esp flan'}]},
-  {id:'l03',n:'Lata Super Especial',u:'lata',p:51495,linea:'Granel',sab:[{s:'Pistacho',a:'lata super pistacho'},{s:'Crema Cookies',a:'lata super cookies'},{s:'Tiramisu',a:'lata super tiramisu'}]},
-  {id:'l04',n:'Lata Licencias',u:'lata',p:54071,linea:'Granel',sab:[{s:'Licencia 1',a:'lata lic 1'},{s:'Licencia 2',a:'lata lic 2'}]}
+  // ── IMPULSIVOS · lista 04/12/2026 (precio por caja) · pvs = venta sugerida por unidad
+  {id:'i01',n:'Palito de Agua',u:'caja x36',p:21734,pvs:1200,linea:'Impulsivos',sab:[{s:'Frutilla',a:'palito de agua frutilla',ant:['paf']},{s:'Uva',a:'palito de agua uva',ant:['pau']},{s:'Limón',a:'palito de agua limon',ant:['pa limon','Limon']}]},
+  {id:'i02',n:'Palito Piccole / Seitu Fan',u:'caja x24',p:16534,pvs:1400,linea:'Impulsivos',sab:[{s:'Piccole Frutilla',a:'palito piccole frutilla',ant:['piccole fru','Frutilla']},{s:'Piccole Ananá',a:'palito piccole anana',ant:['piccole anana','Anana']},{s:'Piccole Naranja',a:'palito piccole naranja',ant:['piccole nar','Naranja']},{s:'Seitu Fan Naranja (jugo de fruta)',a:'palito seitu fan naranja'}]},
+  {id:'i03',n:'Palito Fruti Frozen',u:'caja x24',p:23621,pvs:2000,linea:'Impulsivos',sab:[{s:'Frutilla al agua con pulpa',a:'palito fruti frozen frutilla',ant:['pal frutifrocen','Frutilla']}]},
+  {id:'i04',n:'Palito Crema Giovi',u:'caja x24',p:19313,pvs:1500,linea:'Impulsivos',sab:[{s:'Frutilla',a:'palito crema giovi frutilla',ant:['pal crema fru']},{s:'Chocolate',a:'palito crema giovi chocolate',ant:['pal crema choco']},{s:'Americana',a:'palito crema giovi americana',ant:['pal crema super','Super Crema']}]},
+  {id:'i05',n:'Palito Granizado',u:'caja x24',p:22055,pvs:1800,linea:'Impulsivos',sab:[{s:'Americana con granizado',a:'palito granizado',ant:['pal granizado','Americana']}]},
+  {id:'i06',n:'Palito Funcional Cormillot (light)',u:'caja x24',p:37213,pvs:3000,linea:'Impulsivos',sab:[{s:'Vainilla y Frutilla',a:'palito funcional cormillot vainilla y frutilla',ant:['pal light','']}]},
+  {id:'i07',n:'Palito Bombón',u:'caja x24',p:28749,pvs:2100,linea:'Impulsivos',sab:[{s:'Americana bañada en chocolate',a:'palito bombon',ant:['pal bmb','']}]},
+  {id:'i08',n:'Palito Bombón Crocante',u:'caja x24',p:30386,pvs:2200,linea:'Impulsivos',sab:[{s:'Americana, baño de chocolate y maní',a:'palito bombon crocante',ant:['pal bmb croc','']}]},
+  {id:'i09',n:'Copa Helada x 220 cc',u:'caja x12',p:27654,pvs:4000,linea:'Impulsivos',sab:[{s:'Cookies (americana, salsa de DDL y cookies)',a:'copa 220 cookies',ant:['copa 220 cookie','Cookie']},{s:'Seibom Americana y Frutilla',a:'copa 220 seibom americana y frutilla',ant:['copa 220 fru','Frutilla']},{s:'Seibom Chocolate y Dulce de Leche',a:'copa 220 seibom chocolate y ddl'}]},
+  {id:'i10',n:'Copita x 110 cc',u:'caja x24',p:28915,pvs:2200,linea:'Impulsivos',sab:[{s:'',a:'copita 110',ant:['copita 110']}]},
+  {id:'i11',n:'Cono Tu',u:'caja x14',p:30836,pvs:4300,linea:'Impulsivos',sab:[{s:'Dulce de Leche',a:'cono tu dulce de leche',ant:['cono tu ddl']},{s:'Americana',a:'cono tu americana',ant:['cono tu amer']}]},
+  {id:'i12',n:'Pack Bomboncitos Seibom 180 g',u:'caja x8',p:53762,pvs:10500,linea:'Impulsivos',sab:[{s:'Americana',a:'bomboncitos americana',ant:['bombocito amer']},{s:'Pistacho',a:'bomboncitos pistacho',ant:['bombocito pistacho']},{s:'Menta',a:'bomboncitos menta',ant:['bombocito menta']},{s:'Dulce de Leche',a:'bomboncitos dulce de leche',ant:['bombocito ddl']},{s:'Seichoc',a:'bomboncitos seichoc'}]},
+  {id:'i13',n:'Palito Carita Giovi',u:'caja x20',p:22006,pvs:2000,linea:'Impulsivos',sab:[{s:'Frutilla y Americana',a:'carita frutilla y americana',ant:['carita frut','Frutilla']},{s:'Chocolate y Vainilla',a:'carita chocolate y vainilla'},{s:'Americana y Crema del Cielo',a:'carita americana y crema del cielo',ant:['carita cielo','Crema del Cielo']}]},
+  {id:'i14',n:'Palito Seibom',u:'caja x16',p:30388,pvs:3500,linea:'Impulsivos',sab:[{s:'Almendras',a:'palito seibom almendras',ant:['pal seibom almendras']},{s:'Cookies',a:'palito seibom cookies',ant:['pal seibom cookie','Cookie']},{s:'Blanco',a:'palito seibom blanco',ant:['pal seibom blanco']}]},
+  {id:'i15',n:'Palito Seibom Dubai',u:'caja x14',p:47042,pvs:5500,linea:'Impulsivos',sab:[{s:'Pistacho y Chocolate',a:'palito seibom dubai pistacho',ant:['pal seibom pistacho','']}]},
+  {id:'i16',n:'Palito Friski / Extra Ácido',u:'caja x24',p:21249,pvs:1700,linea:'Impulsivos',sab:[{s:'Friski Americana y Frutilla al agua',a:'palito friski'},{s:'Extra Ácido Blueberry y Tutti Frutti',a:'palito extra acido',ant:['pal acid','']}]},
+  {id:'i17',n:'Alfajor Helado Seichoc',u:'caja x8',p:17283,pvs:4300,linea:'Impulsivos',sab:[{s:'Chocolate y maní',a:'alfajor seichoc unidad'}]},
+  {id:'p20',n:'Pote Fruti Frozen Frambuesas Bañadas',u:'caja x12',p:76429,pvs:12000,fr:12,fu:'unidad',linea:'Impulsivos',sab:[{s:'Frambuesas en dos chocolates 150 g',a:'pote frambuesas banadas',ant:['frambuesa','']}]},
+  {id:'p23',n:'Pote Fruti Frozen Arándanos Bañados',u:'caja x12',p:76430,pvs:12000,fr:12,fu:'unidad',linea:'Impulsivos',sab:[{s:'Arándanos en chocolate 160 g',a:'pote arandanos banados',ant:['arandano','']}]},
+  // ── POSTRES Y BOMBONES (precio por caja; se vende suelto por pack o unidad)
+  {id:'p01',n:'Pack Almendrado x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack almendrado x8',ant:['almendrado']}]},
+  {id:'p02',n:'Pack Tricolor x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack tricolor x8',ant:['tricolor']}]},
+  {id:'p03',n:'Pack Bombón Suizo x8',u:'caja x6',p:62844,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack bombon suizo x8',ant:['suizo']}]},
+  {id:'p04',n:'Pack Bombón Escocés Clásico y Nevado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack escoces clasico y nevado x8',ant:['escoces cla y nev']}]},
+  {id:'p05',n:'Pack Bombón Escocés Pistacho x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack escoces pistacho x8',ant:['escoces pistacho']}]},
+  {id:'p06',n:'Mini Torta Helada Cookies x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Americana, DDL y cookies',a:'pack mini torta cookies x8',ant:['mini torta cookies','']}]},
+  {id:'p07',n:'Pack Alfajor Helado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Clásico (baño chocolate, relleno DDL)',a:'pack alfajor helado clasico x8',ant:['alfajor clasico','Clasico']},{s:'Blanco (baño chocolate blanco, relleno DDL)',a:'pack alfajor helado blanco x8',ant:['alfajor blanco','Blanco']}]},
+  {id:'p08',n:'Pack Alfajor Seichoc x8',u:'caja x6',p:85401,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Chocolate y maní',a:'pack alfajor seichoc x8',ant:['alfajor seichoc','']}]},
+  {id:'p10',n:'Pack Tricolor Funcional Diet Fun (Cormillot)',u:'caja x6',p:86951,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'',a:'pack tricolor funcional diet fun',ant:['tricolor diet']}]},
+  {id:'p11',n:'Torta Helada Isabella / Cookies',u:'caja x8',p:67957,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Isabella Frutilla y Dulce de Leche',a:'torta isabella frutilla y ddl',ant:['torta isabella fru','Frutilla y Vainilla']},{s:'Cookies',a:'torta helada cookies',ant:['torta cookies']}]},
+  {id:'p12',n:'Torta Helada Bombón / Lemon Pie',u:'caja x6',p:67957,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Bombón',a:'torta helada bombon',ant:['torta bombon','Bombon']},{s:'Lemon Pie',a:'torta helada lemon pie',ant:['torta lemon pie']}]},
+  {id:'p13',n:'Pote 0,750 Lts Sin Gluten (clásicos)',u:'caja x6',p:53158,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Dulce de Leche y Chocolate',a:'pote sin gluten ddl y chocolate',ant:['pote choco ddl','Choc y DDL']},{s:'Frutilla y Americana',a:'pote sin gluten frutilla y americana',ant:['pote fru amer']},{s:'Limón',a:'pote sin gluten limon',ant:['pote limon','Limon']}]},
+  {id:'p14',n:'Pote Gelato Premium 0,750 Lts',u:'caja x8',p:53156,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Seichoc',a:'pote gelato seichoc'},{s:'Super Chocolate',a:'pote gelato super chocolate',ant:['premium choco']},{s:'Dulce de Leche Granizado',a:'pote gelato ddl granizado',ant:['premium ddl','DDL Granizado']},{s:'Frutilla a la Crema',a:'pote gelato frutilla a la crema',ant:['premium fru']},{s:'Crema Cookies',a:'pote gelato crema cookies',ant:['premium cookies','Crema Cookies con DDL']}]},
+  {id:'p15',n:'Pote Dubai 360 cc',u:'caja x8',p:59771,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Pistacho y Chocolate',a:'pote dubai pistacho y chocolate',ant:['pote dubai']}]},
+  {id:'p16',n:'Pote 0,750 Lts Vegano',u:'caja x8',p:53173,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Chocolate con almendras y Vainilla',a:'pote vegano chocolate almendras y vainilla',ant:['pote vegano','Choc con Almendras y Vainilla']}]},
+  {id:'p17',n:'Pote Funcional Cormillot 360 cc',u:'caja x6',p:64552,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Vainilla y Chocolate',a:'pote funcional cormillot vainilla y chocolate',ant:['cormillot choco','Chocolate y Vainilla']}]},
+  {id:'p21',n:'Balde Gelato 2 Lt',u:'caja x9',p:113940,fr:9,fu:'balde',linea:'Postres',sab:[{s:'Pistacho, Flan y Cookies',a:'balde 2 lt pistacho flan y cookies'},{s:'Flan, Granizado y Dulce de Leche',a:'balde 2 lt flan granizado y ddl'}]},
+  {id:'p18',n:'Balde 3 Lt',u:'unidad',p:12659,linea:'Postres',sab:[{s:'Banana, Flan y Granizado',a:'balde 3 lt banana flan granizado'},{s:'Chocolate, Frutilla y DDL',a:'balde 3 lt chocolate frutilla ddl'},{s:'Americana, DDL y Frutilla',a:'balde 3 lt americana ddl frutilla'},{s:'Tiramisú, DDL y Tramontana',a:'balde 3 lt tiramisu ddl tramontana'},{s:'Americana, DDL, Chocolate y Frutilla',a:'balde 3 lt americana ddl chocolate frutilla'},{s:'Chocolate, DDL, Flan y Granizado',a:'balde 3 lt chocolate ddl flan granizado'}]},
+  {id:'p19',n:'Balde 5 Lt',u:'unidad',p:17799,linea:'Postres',sab:[{s:'Banana, Flan y Granizado',a:'balde 5 lt banana flan granizado'},{s:'Chocolate, Frutilla y DDL',a:'balde 5 lt chocolate frutilla ddl'},{s:'Americana, DDL y Frutilla',a:'balde 5 lt americana ddl frutilla'},{s:'Tiramisú, DDL y Tramontana',a:'balde 5 lt tiramisu ddl tramontana'},{s:'Americana, DDL, Chocolate y Frutilla',a:'balde 5 lt americana ddl chocolate frutilla'},{s:'Chocolate, DDL, Flan y Granizado',a:'balde 5 lt chocolate ddl flan granizado'}]},
+  // ── HELADO A GRANEL (precio por lata)
+  {id:'l01',n:'Lata Común',u:'lata',p:44768,linea:'Granel',sab:[{s:'Chocolate',a:'lata comun choco'},{s:'Dulce de Leche',a:'lata comun ddl'},{s:'Frutilla',a:'lata comun fru'},{s:'Americana',a:'lata comun amer'},{s:'Vainilla',a:'lata comun vain'}]},
+  {id:'l02',n:'Lata Especial',u:'lata',p:50937,linea:'Granel',sab:[{s:'Granizado',a:'lata esp granizado'},{s:'Tramontana',a:'lata esp tramontana'},{s:'Flan',a:'lata esp flan'}]},
+  {id:'l03',n:'Lata Super Especial',u:'lata',p:56644,linea:'Granel',sab:[{s:'Pistacho',a:'lata super pistacho'},{s:'Crema Cookies',a:'lata super cookies'},{s:'Tiramisu',a:'lata super tiramisu'}]},
+  {id:'l04',n:'Lata Licencias',u:'lata',p:59477,linea:'Granel',sab:[{s:'Licencia 1',a:'lata lic 1'},{s:'Licencia 2',a:'lata lic 2'}]}
 ];
 // Materiales que se entregan en comodato: van en el pedido pero NO suman al total.
 var MATERIALES_DEF=['freezer + comodato','veleta','totem c/display','caja material pop','saltarines','cenefa','cartel impulsivos sei tu','display'];
@@ -420,7 +424,8 @@ function fsSetContacto(c){
     if(fresco&&fresco!==c&&tieneUbicacion(fresco)){c.lat=fresco.lat;c.lng=fresco.lng;if(fresco.gpsAcc)c.gpsAcc=fresco.gpsAcc;if(fresco.gpsF)c.gpsF=fresco.gpsF;}
     else c.gpsOk=false;
   }
-  var doc={};for(var k in c){if(k!=='_tipoViejo')doc[k]=c[k];}
+  if(typeof c.bar==='string')c.bar=canonBarrio(c.bar); // v9.27: un solo nombre por barrio
+  var doc={};for(var k in c){if(k!=='_tipoViejo'&&k!=='_barOrig')doc[k]=c[k];}
   return fsDB.collection('contactos').doc(c.id).set(doc)
     .then(function(){setSyncDot('ok');})
     .catch(function(e){setSyncDot('error');debugLog('error','contactos write: '+e.message);toast('No se pudo guardar: '+e.message,'err');});
@@ -673,7 +678,7 @@ function verSeguimiento(){
   else{
     h='<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Ya los visitaste una vez y estan esperando la siguiente. Agrupados por barrio, empezando por la zona con mas pendientes.</div>';
     agruparPorBarrio(lista).forEach(function(g){
-    h+=encabezadoBarrio(g);
+    h+=encabezadoBarrio(g,'seg');
     g.items.forEach(function(it){
       var c=it.c;
       var col=it.dias===null?'var(--red)':it.dias>20?'var(--red)':it.dias>12?'var(--orange)':'var(--yellow)';
@@ -917,7 +922,7 @@ function verRetiros(){
   else{
     h='<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Tienen nuestro freezer y hace mas de '+lim+' dias que no pasan un pedido. Agrupados por barrio, del que mas tiempo lleva al que menos.</div>';
     agruparPorBarrio(lista).forEach(function(g){
-      h+=encabezadoBarrio(g);
+      h+=encabezadoBarrio(g,'ret');
       g.items.forEach(function(it){
         var c=it.c;
         h+='<div class="cc" style="margin-bottom:8px;border-left:4px solid var(--red)">';
@@ -1110,6 +1115,7 @@ function limpiarPassViejas(){
 function normalizarDatos(){
   if(!Array.isArray(D.deudas))D.deudas=[];
   D.cli.forEach(function(c){if(c.tipo&&MAPA_TIPOS[c.tipo]){c._tipoViejo=c.tipo;c.tipo=MAPA_TIPOS[c.tipo];}});
+  try{unificarBarriosEnMemoria();}catch(e){debugLog('error','barrios: '+e.message);}
   D.cli.forEach(function(c){if(!c.etapaEmbudo||c.etapaEmbudo==='')c.etapaEmbudo=c.esP?'Nuevo Prospecto':'Cliente Activo';if(!c.uv)c.uv='';if(!c.ex)c.ex={};if(c.deu!==undefined)delete c.deu;if(!c.ing)c.ing='';if(!c.vend)c.vend='';if(!c.prods)c.prods=[];if(!c.prov)c.prov='';if(!c.ciu)c.ciu='';if(c.agendado===undefined)c.agendado=false;if(!c.tel2)c.tel2='';if(!c.email)c.email='';if(c.eliminado===undefined)c.eliminado=false;if(!c.fuente)c.fuente=c.esP?'Prospeccion directa':'';});
   D.usrs.forEach(function(u){if(u.activo===undefined)u.activo=true;if(!u.creado)u.creado='';if(!u.ua)u.ua='';});
   if(!D.cfg.msgPedido)D.cfg.msgPedido='Hola {nombre}! Te escribo de parte de Sei Tu Helados. Nos podés pasar el pedido de {negocio}? Gracias!';
@@ -1262,7 +1268,8 @@ function startApp(){
   try{migrarCargaInicial();}catch(e){debugLog('error','carga inicial: '+e.message);}         // la entrega del freezer cuenta como primer pedido
   try{repararEsP();}catch(e){debugLog('error','reparar clientes trabados: '+e.message);}                // destraba los que quedaron como clientes por el bug viejo
   try{migrarFraccionProductos();}catch(e){debugLog('error','fraccion de productos: '+e.message);}
-  try{migrarPreciosSet26();}catch(e){debugLog('error','lista de precios: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
+  try{migrarPreciosSet26();}catch(e){debugLog('error','lista de precios: '+e.message);}
+  try{migrarPreciosDic26();}catch(e){debugLog('error','lista de precios dic: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
   try{sincronizarClientesConPedidos();}catch(e){debugLog('error','clientes con pedido: '+e.message);}
   try{revisarClientesInactivos();}catch(e){debugLog('error','regla de clientes inactivos: '+e.message);}
   setTimeout(function(){try{migrarProspeccionMiercoles();}catch(e){debugLog('error','prospeccion miercoles: '+e.message);}},3000);
@@ -1270,6 +1277,7 @@ function startApp(){
   setTimeout(function(){try{migrarRutaAB();}catch(e){debugLog('error','ruta A/B: '+e.message);}},4000);
   setTimeout(function(){try{restaurarClientesDeLaRegla();}catch(e){debugLog('error','clientes de la regla: '+e.message);}},4300);
   setTimeout(function(){try{migrarGestionesAuto();}catch(e){debugLog('error','gestiones auto: '+e.message);}},4600);
+  setTimeout(function(){try{migrarBarrios();}catch(e){debugLog('error','unificar barrios: '+e.message);}},4900);
   // cliente sin pedido en X dias vuelve a prospecto (solo admin)
   // Aviso de backup: se espera unos segundos para que la config real ya haya
   // bajado (si no, parece que nunca se hizo un backup y avisaria de mas).
@@ -1498,8 +1506,8 @@ function agruparPorBarrio(items){
   });
   return gs;
 }
-function encabezadoBarrio(g){
-  return '<div style="display:flex;align-items:center;gap:8px;margin:14px 0 8px"><div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px">&#128205; '+es(g.barrio)+'</div><div style="font-size:11px;color:var(--muted)">'+g.items.length+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+function encabezadoBarrio(g,ctx){
+  return sepHTML('bar:'+(ctx||'lista')+':'+g.barrio,{t:'&#128205; '+es(g.barrio),n:g.items.length});
 }
 // Panel de contactos en inaccion (abre modal)
 function verInaccion(){
@@ -1509,7 +1517,7 @@ function verInaccion(){
   else{
     h='<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Agrupados por barrio, empezando por la zona con mas pendientes. Adentro de cada barrio, del mas urgente al menos.</div>';
     agruparPorBarrio(inac).forEach(function(g){
-    h+=encabezadoBarrio(g);
+    h+=encabezadoBarrio(g,'inac');
     g.items.forEach(function(it){
       var c=it.c;
       h+='<div class="cc" style="margin-bottom:8px">';
@@ -2181,7 +2189,7 @@ function abrirCargarZona(fecha){
   elegidos.forEach(function(it,i){
     if(it.pri!==priAnt){
       priAnt=it.pri;
-      h+='<div style="display:flex;align-items:center;gap:8px;margin:12px 0 6px"><div style="font-size:11px;font-weight:800;color:'+colorPrioridad(it.pri)+';text-transform:uppercase;letter-spacing:.4px">'+etiquetaPrioridad(it.pri)+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+      h+=sepHTML('zp:'+it.pri,{t:etiquetaPrioridad(it.pri),c:colorPrioridad(it.pri),m:'12px 0 6px'});
     }
     var c=it.c;
     h+='<label style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer">';
@@ -2190,6 +2198,7 @@ function abrirCargarZona(fecha){
     h+='<span style="display:block;font-size:11px;color:var(--muted)">'+es(c.dir||c.bar||'')+' · '+(it.dias===null?'nunca visitado':'hace '+it.dias+' dias')+'</span></span>';
     h+='</label>';
   });
+  h+=sepFinHTML();
   h+='<button class="btn" onclick="confirmarCargarZona(\''+fecha+'\')" style="margin:14px 0 8px">Agregar a la gira</button>';
   h+='<button class="btn sec" onclick="abrirZonasPorDia()" style="margin:0">Cambiar las zonas de este dia</button>';
   oMod('Cargar zona del dia',h);
@@ -2309,7 +2318,6 @@ function cfgHorario(){
 function hm2min(s){var p=String(s||'').split(':');var h=parseInt(p[0],10),m=parseInt(p[1],10);if(isNaN(h))return 0;return h*60+(isNaN(m)?0:m);}
 function min2hm(n){n=Math.round(n);var h=Math.floor(n/60),m=n%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
 // Mismo barrio aunque este escrito con o sin acento, mayusculas o espacios
-function mismoBarrio(a,b){return normTxt(a)!==''&&normTxt(a)===normTxt(b);}
 function barrioEnZonas(bar,zonas){
   for(var i=0;i<zonas.length;i++){if(mismoBarrio(bar,zonas[i]))return true;}
   return false;
@@ -2543,7 +2551,7 @@ function pintarPrevRuta(){
       turnoAnt=tu;
       var lbl=tu==='manana'?'Mañana':tu==='tarde'?'Tarde':'Fuera de la ruta';
       var col=tu==='manana'?'var(--cyan)':tu==='tarde'?'var(--orange)':'var(--muted)';
-      h+='<div style="display:flex;align-items:center;gap:8px;margin:10px 0 4px"><div style="font-size:11px;font-weight:800;color:'+col+';text-transform:uppercase;letter-spacing:.4px">'+lbl+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+      h+=sepHTML('rt:'+tu,{t:lbl,c:col,m:'12px 0 6px'});
     }
     var yaEsta=t.ya[c.id];
     h+='<label style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer">';
@@ -2729,7 +2737,7 @@ function abrirCargarSemana(){
     var pasado=f<hoy;
     var nom=new Date(f+'T12:00:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'numeric'});
     var _let=letraSemana(f);
-    h+='<div style="margin:12px 0 4px;display:flex;align-items:center;gap:8px"><div style="font-size:12px;font-weight:800;color:'+(pasado?'var(--muted)':'var(--cyan)')+';text-transform:capitalize">'+es(nom)+' <span style="text-transform:none;font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid currentColor">semana '+_let+'</span></div><div style="flex:1;height:1px;background:var(--border)"></div>'+(pasado?'<span style="font-size:10px;color:var(--muted)">ya pasó</span>':'')+'</div>';
+    h+=sepHTML('sem:'+f,{t:es(nom)+' <span style="text-transform:none;font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid currentColor">semana '+_let+'</span>',tt:'capitalize',c:pasado?'var(--muted)':'var(--cyan)',r:pasado?'<span style="font-size:10px;color:var(--muted)">ya pasó</span>':''});
     var items=[];
     (dt.visitas||[]).forEach(function(v){if(visitaVaEnFecha(v,f))items.push({h:v.h,v:v});});
     (dt.bloques||[]).forEach(function(b){items.push({h:b.d,b:b});});
@@ -2744,6 +2752,7 @@ function abrirCargarSemana(){
         (ok?'<span style="display:block;font-size:11px;color:var(--muted)">'+es(nombreContacto(v.cid))+(ya?' · ya estaba agendado':'')+'</span>':'<span style="display:block;font-size:11px;color:var(--red)">sin vincular a un contacto: no se carga</span>')+'</span></div>';
     });
   });
+  h+=sepFinHTML();
   h+='<div style="font-size:13px;margin:14px 0 4px"><b>'+total+'</b> visitas para cargar'+(sinVinc?' · <span style="color:var(--red)">'+sinVinc+' sin vincular</span>':'')+'</div>';
   if(total)h+='<button class="btn" onclick="confirmarCargarSemana()" style="margin:10px 0 8px">Cargar la semana</button>';
   h+='<button class="btn sec" onclick="abrirSemanaTipo()" style="margin:0">'+(sinVinc?'Vincular y editar la semana tipo':'Editar la semana tipo')+'</button>';
@@ -2931,14 +2940,10 @@ function moverBarrio(fecha,barrio,dir){
   if(giraCont==='gGB')renderGG();else renderVG();
 }
 function encabezadoBarrioGira(fecha,barrio,cuantos,esPrimero,esUltimo){
-  var h='<div style="display:flex;align-items:center;gap:8px;padding:12px 14px 6px">';
-  h+='<div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px">&#128205; '+es(barrio)+'</div>';
-  h+='<div style="font-size:11px;color:var(--muted)">'+cuantos+'</div>';
-  h+='<div style="flex:1;height:1px;background:var(--border)"></div>';
-  if(!esPrimero)h+='<button class="lx" title="Llevar este barrio al principio" style="color:var(--cyan)" onclick="moverBarrio(\''+fecha+'\',\''+es(barrio).replace(/'/g,"")+'\',\'arriba\')">&#9650;</button>';
-  if(!esUltimo)h+='<button class="lx" title="Llevar este barrio al final" style="color:var(--cyan)" onclick="moverBarrio(\''+fecha+'\',\''+es(barrio).replace(/'/g,"")+'\',\'abajo\')">&#9660;</button>';
-  h+='</div>';
-  return h;
+  var r='';
+  if(!esPrimero)r+='<button class="lx" title="Llevar este barrio al principio" style="color:var(--cyan)" onclick="event.stopPropagation();moverBarrio(\''+fecha+'\',\''+es(barrio).replace(/'/g,"")+'\',\'arriba\')">&#9650;</button>';
+  if(!esUltimo)r+='<button class="lx" title="Llevar este barrio al final" style="color:var(--cyan)" onclick="event.stopPropagation();moverBarrio(\''+fecha+'\',\''+es(barrio).replace(/'/g,"")+'\',\'abajo\')">&#9660;</button>';
+  return sepHTML('gira:'+barrio,{t:'&#128205; '+es(barrio),n:cuantos,r:r,m:'12px 14px 6px'});
 }
 function quitarDeGira(cid,fecha){
   if(giraBloqueada(cid,fecha))return;
@@ -3485,7 +3490,7 @@ function htmlPedidosPanel(base){
       diaAnt=p.fecha;
       var delDia=ps.filter(function(x){return x.fecha===p.fecha;});
       var tDia=delDia.reduce(function(t,x){return t+Number(x.total||0);},0);
-      h+='<div style="display:flex;align-items:center;gap:8px;margin:14px 0 8px"><div style="font-size:12px;font-weight:800;color:var(--cyan)">'+fmt(p.fecha)+'</div><div style="font-size:11px;color:var(--green);font-weight:700">'+plata(tDia)+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+      h+=sepHTML('pd:'+p.fecha,{t:fmt(p.fecha),tt:'none',n:delDia.length,x:'<span style="font-size:12px;color:var(--green);font-weight:800">'+plata(tDia)+'</span>'});
     }
     var debe=pedidoEntregado(p)&&p.cobrado!==undefined?(Number(p.total||0)-Number(p.cobrado||0)):0;
     var _est=estadoPedido(p);
@@ -3534,7 +3539,7 @@ function htmlPagosPanel(){
     if(m.fecha!==diaAnt){
       diaAnt=m.fecha;
       var tDia=ms.filter(function(x){return x.fecha===m.fecha;}).reduce(function(t,x){return t+Number(x.monto||0);},0);
-      h+='<div style="display:flex;align-items:center;gap:8px;margin:14px 0 8px"><div style="font-size:12px;font-weight:800;color:var(--cyan)">'+fmt(m.fecha)+'</div><div style="font-size:11px;color:var(--green);font-weight:700">'+plata(tDia)+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+      h+=sepHTML('pg:'+m.fecha,{t:fmt(m.fecha),tt:'none',x:'<span style="font-size:12px;color:var(--green);font-weight:800">'+plata(tDia)+'</span>'});
     }
     var sal=saldoDe(m.cid);
     h+='<div onclick="verCuenta(\''+m.cid+'\')" style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer">';
@@ -3600,7 +3605,9 @@ function htmlRondaPanel(){
       grupoAnt=it.estado;
       var tit={falta:'FALTA PREGUNTAR',paso:'NO PIDEN ESTA VEZ',pidio:'YA PASARON PEDIDO'}[it.estado];
       var colT={falta:'var(--red)',paso:'var(--muted)',pidio:'var(--green)'}[it.estado];
-      h+='<div style="display:flex;align-items:center;gap:8px;margin:14px 0 8px"><div style="font-size:12px;font-weight:800;color:'+colT+'">'+tit+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+      var _nG=lista.filter(function(x){return x.estado===it.estado;});
+      var _tG=it.estado==='pidio'?_nG.reduce(function(t,x){return t+Number((x.ped&&x.ped.total)||0);},0):0;
+      h+=sepHTML('ronda:'+it.estado,{t:tit,c:colT,n:_nG.length,x:_tG?'<span style="font-size:12px;color:var(--green);font-weight:800">'+plata(_tG)+'</span>':''});
     }
     var c=it.c;
     h+='<div class="cc" style="margin-bottom:8px;padding:11px">';
@@ -3825,11 +3832,8 @@ function htmlDeudoresPanel(lista,tot){
     h+='<div class="empty">Nadie debe nada.<br><span style="font-size:11px">La deuda se genera sola cuando guardas un pedido y elegis que no lo cobraste entero.</span></div></div>';
     return h;
   }
-  agruparPorBarrio(lista).forEach(function(g){
-    var totB=g.items.reduce(function(t,d){return t+d.saldo;},0);
-    h+='<div style="display:flex;align-items:center;gap:8px;margin:14px 0 8px"><div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px">&#128205; '+es(g.barrio)+'</div><div style="font-size:11px;color:var(--red);font-weight:700">'+plata(totB)+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
-    g.items.forEach(function(it){h+=tarjetaDeudor(it,'tab');});
-  });
+  h+='<div style="position:relative;margin:0 0 6px"><input class="fi" id="deuQ" autocomplete="off" placeholder="&#128269; Buscar deudor: nombre, negocio, barrio, teléfono..." value="'+es(gDeuQ)+'" oninput="buscarDeudores(this.value)" style="padding-right:34px"><span id="deuQx" onclick="limpiarBuscarDeudores()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--muted);font-size:16px;'+(gDeuQ?'':'display:none')+'">&#10005;</span></div>';
+  h+='<div id="deuLista">'+deudoresListaHTML(lista)+'</div>';
   h+='</div>';
   return h;
 }
@@ -4888,7 +4892,7 @@ function fracDe(p){
 function plu(u,n){
   if(n===1||!u)return u;
   var ps=String(u).split(' ');
-  ps[0]=/[aeiou]$/i.test(ps[0])?ps[0]+'s':ps[0]+'es';
+  ps[0]=/[aeiouk]$/i.test(ps[0])?ps[0]+'s':ps[0]+'es';
   return ps.join(' ');
 }
 var pedActual={cid:null,items:{},frac:{},mats:{},notaPago:'',notaConv:'',obs:'',instr:'',cobro:'todo',cobrado:0,prom:''};
@@ -4918,6 +4922,8 @@ function pedActualDesdePedido(p){
     // si no, por abreviacion. Asi sobrevive a que se reordenen los sabores.
     var idx=(prod.sab||[]).findIndex(function(sb){return (sb.s||'')===(it.s||'');});
     if(idx<0)idx=(prod.sab||[]).findIndex(function(sb){return (sb.a||'')===(it.a||'');});
+    // v10.1: sabores renombrados en la lista nueva: se reconocen por su nombre viejo
+    if(idx<0)idx=(prod.sab||[]).findIndex(function(sb){return (sb.ant||[]).some(function(x){return x===(it.a||'')||x===(it.s||'');});});
     if(idx<0){perdidos.push(it.n+(it.s?' '+it.s:''));return;}
     var k=prod.id+'|'+idx;
     if(it.fr)frac[k]=(frac[k]||0)+Number(it.q||0);
@@ -5502,7 +5508,7 @@ function verDeudores(){
     h+='<div style="font-size:12px;color:var(--muted);margin-bottom:6px">Agrupados por barrio, para salir a cobrar por zona.</div>';
     agruparPorBarrio(lista).forEach(function(g){
       var totB=g.items.reduce(function(t,d){return t+d.saldo;},0);
-      h+='<div style="display:flex;align-items:center;gap:8px;margin:14px 0 8px"><div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px">&#128205; '+es(g.barrio)+'</div><div style="font-size:11px;color:var(--red);font-weight:700">'+plata(totB)+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+      h+=sepHTML('deuM:'+g.barrio,{t:'&#128205; '+es(g.barrio),n:g.items.length,x:'<span style="font-size:12px;color:var(--red);font-weight:800">'+plata(totB)+'</span>'});
       g.items.forEach(function(it){h+=tarjetaDeudor(it,'panel');});
     });
   }
@@ -8305,8 +8311,8 @@ function renderVG(){
     var _gr=_conH?tramosGiraDia(planActivo):gruposGiraDia(planActivo), _i=0, _tuAnt='manana';
     _gr.forEach(function(gru,gi){
       h+=bloquesAntesDe(_cola,gru.gs[0]);
-      if(_conH&&gru.turno==='tarde'&&_tuAnt!=='tarde'){_tuAnt='tarde';h+='<div style="margin:14px 14px 0;padding:6px 10px;border-radius:6px;background:rgba(251,146,60,.12);color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.4px">TARDE · desde '+es(cfgHorario().inicioTarde)+'</div>';}
-      h+=_conH?'<div style="display:flex;align-items:center;gap:8px;padding:12px 14px 6px"><div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px">&#128205; '+es(gru.barrio)+'</div><div style="font-size:11px;color:var(--muted)">'+gru.gs.length+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>':encabezadoBarrioGira(gDiaActivo,gru.barrio,gru.gs.length,gi===0,gi===_gr.length-1);
+      if(_conH&&gru.turno==='tarde'&&_tuAnt!=='tarde'){_tuAnt='tarde';h+='<div class="sep-fin" style="margin:14px 14px 0;padding:6px 10px;border-radius:6px;background:rgba(251,146,60,.12);color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.4px">TARDE · desde '+es(cfgHorario().inicioTarde)+'</div>';}
+      h+=_conH?sepHTML('gira:'+gru.barrio,{t:'&#128205; '+es(gru.barrio),n:gru.gs.length,m:'12px 14px 6px'}):encabezadoBarrioGira(gDiaActivo,gru.barrio,gru.gs.length,gi===0,gi===_gr.length-1);
       gru.gs.forEach(function(g){
       h+=bloquesAntesDe(_cola,g);
       var idx=_i++;
@@ -8329,6 +8335,7 @@ function renderVG(){
       h+='</div>';
       });
     });
+    h+=sepFinHTML();
   } else {
     var n=planActivo.length, _tuAntT='manana';
     planActivo.forEach(function(g,idx){
@@ -9003,7 +9010,7 @@ function entregadosRecientesHTML(){
   var d=new Date();d.setDate(d.getDate()-14);var desde=fechaLocal(d);
   var ps=pedidosVisiblesUsuario().filter(function(p){return pedidoEntregado(p)&&(p.fechaEntrega||p.fecha||'')>=desde;})
     .sort(function(a,b){return (b.fechaEntrega||b.fecha||'').localeCompare(a.fechaEntrega||a.fecha||'');});
-  var h='<div style="padding:0 14px 14px"><div style="display:flex;align-items:center;gap:8px;margin:16px 0 4px"><div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px">Entregados · últimos 14 días</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+  var h='<div style="padding:0 14px 14px">'+sepHTML('entr14',{t:'Entregados · últimos 14 días'});
   h+='<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Si el repartidor te avisa después que faltó algo o se cambió un producto, tocá <b>Corregir</b>: la deuda se recalcula sola con lo que de verdad cobró.</div>';
   if(!ps.length){h+='<div style="font-size:12px;color:var(--muted)">Nada entregado en estos días.</div></div>';return h;}
   ps.slice(0,60).forEach(function(p){
@@ -9887,7 +9894,7 @@ function abrirSinUbicacion(f){
   var etq={freezer:['Cliente con freezer','#4ade80'],cliente:['Cliente','#22d3ee'],negociacion:['Negociación','#facc15'],prospecto:['Prospecto','var(--muted)']};
   var esAdm=D.user&&(D.user.r==='admin'||D.user.r==='gerente');
   Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||a.localeCompare(b);}).forEach(function(k){
-    h+='<div style="display:flex;align-items:center;gap:8px;margin:14px 0 6px"><div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px">&#128205; '+es(k)+'</div><div style="font-size:11px;color:var(--muted)">'+g[k].length+'</div><div style="flex:1;height:1px;background:var(--border)"></div></div>';
+    h+=sepHTML('su:'+k,{t:'&#128205; '+es(k),n:g[k].length});
     g[k].sort(function(a,b){return orden[claseSinUb(a)]-orden[claseSinUb(b)]||(a.nm||'').localeCompare(b.nm||'');}).forEach(function(c){
       var e=etq[claseSinUb(c)];
       h+='<div onclick="cMod();'+(esAdm?'aFicha':'abrirFichaV')+'(\''+c.id+'\')" style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer">';
@@ -11355,4 +11362,226 @@ function enviarPedidoWAElegir(){
   if(!txt.trim()){toast('Cargá el pedido primero','err');return;}
   window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
   if(!pedActual.editId)toast('Acordate de tocar "Guardar pedido"','ok');
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v9.27 — BARRIOS UNIFICADOS
+// "Bo.General Paz", "B° Gral. Paz" y "general paz" son el mismo barrio.
+// Cada barrio tiene una sola forma de escribirse: la de la lista, sin el "Bo."
+// y con sus tildes. Se corrige al cargar los datos, al guardar un contacto y,
+// una vez, en la base (lo hace el admin al entrar).
+// ═════════════════════════════════════════════════════════════════════
+var ARG_BARRIOS_ORIG=ARG_BARRIOS.slice();
+var BARRIO_ALIAS={'nuevocordoba':'nuevacordoba'};
+var _canonB=null,_extraB={};
+var _PALABRAS_CHICAS={de:1,del:1,la:1,las:1,los:1,el:1,y:1};
+function sinPrefijoBarrio(s){
+  return String(s||'').trim().replace(/^(barrio\s+|bario\s+|b[o°º]\.\s*|b[o°º]\s+|b\.\s*|b\s+|[°º]\s*)/i,'').trim();
+}
+function idBarrio(s){
+  var t=String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  t=t.replace(/[º°]/g,'o ').replace(/[^a-z0-9]+/g,' ').trim();
+  t=t.replace(/^(barrio|bario|bo|b)\s+/,'');
+  t=t.replace(/\bgral\b/g,'general').replace(/\bpque\b/g,'parque').replace(/\bnva\b/g,'nueva').replace(/\bsta\b/g,'santa').replace(/\bsto\b/g,'santo');
+  t=t.replace(/\s+/g,'');
+  return BARRIO_ALIAS[t]||t;
+}
+function etiquetaBarrio(s){
+  var t=sinPrefijoBarrio(s).replace(/\s+/g,' ');
+  t=t.replace(/\bGral\.?(?=\s)/gi,'General').replace(/\bPque\.?(?=\s)/gi,'Parque');
+  return t.split(' ').map(function(w,i){
+    var lw=w.toLocaleLowerCase('es');
+    if(i>0&&_PALABRAS_CHICAS[lw])return lw;
+    return lw.charAt(0).toLocaleUpperCase('es')+lw.slice(1);
+  }).join(' ');
+}
+function _puntajeEtiq(l){return (l.normalize('NFD').match(/[̀-ͯ]/g)||[]).length;}
+function mapaCanonBarrios(){
+  if(_canonB)return _canonB;
+  _canonB={};
+  ARG_BARRIOS_ORIG.forEach(function(n){
+    var k=idBarrio(n);if(!k)return;
+    var l=etiquetaBarrio(n),p=_canonB[k];
+    if(!p||_puntajeEtiq(l)>_puntajeEtiq(p))_canonB[k]=l;
+  });
+  return _canonB;
+}
+function canonBarrio(s){
+  var t=String(s||'').trim();if(!t)return '';
+  var k=idBarrio(t);if(!k)return '';
+  return mapaCanonBarrios()[k]||_extraB[k]||etiquetaBarrio(t);
+}
+function mismoBarrio(a,b){var x=idBarrio(a);return x!==''&&x===idBarrio(b);}
+// Corre cada vez que bajan los contactos: unifica en memoria y anota el valor
+// viejo (_barOrig, no se guarda) para que el admin lo corrija en la base.
+function unificarBarriosEnMemoria(){
+  var canon=mapaCanonBarrios(),extra={};
+  D.cli.forEach(function(c){
+    var t=String(c.bar||'').trim();if(!t)return;
+    var k=idBarrio(t);if(!k||canon[k])return;
+    var l=etiquetaBarrio(t);
+    if(!extra[k]||_puntajeEtiq(l)>_puntajeEtiq(extra[k]))extra[k]=l;
+  });
+  _extraB=extra;
+  D.cli.forEach(function(c){
+    if(c.bar===undefined||c.bar===null)return;
+    var n=canonBarrio(c.bar);
+    if(n!==c.bar){if(c._barOrig===undefined)c._barOrig=c.bar;c.bar=n;}
+  });
+}
+function listaBarriosUnica(){
+  var vis={},out=[];
+  ARG_BARRIOS_ORIG.map(canonBarrio).forEach(function(b){var k=idBarrio(b);if(k&&!vis[k]){vis[k]=1;out.push(b);}});
+  return out.sort(function(a,b){return a.localeCompare(b,'es');});
+}
+ARG_BARRIOS=listaBarriosUnica();
+function unificarZonasPorDia(z){
+  var out={},cambio=false;
+  Object.keys(z||{}).forEach(function(k){
+    var v=z[k];
+    if(!Array.isArray(v)){out[k]=v;return;}
+    var vis={},arr=[];
+    v.forEach(function(b){var cb=canonBarrio(b),id=idBarrio(cb);if(!id||vis[id])return;vis[id]=1;arr.push(cb);});
+    if(JSON.stringify(arr)!==JSON.stringify(v))cambio=true;
+    out[k]=arr;
+  });
+  return {z:out,cambio:cambio};
+}
+function migrarBarrios(){
+  if(!D.user||D.user.r!=='admin'||!CFG_CARGADA)return;
+  var n=0;
+  D.cli.forEach(function(c){
+    if(c._barOrig===undefined)return;
+    var ant=c._barOrig;delete c._barOrig;
+    if(ant===c.bar)return;
+    fsSetContacto(c);n++;
+  });
+  var r=unificarZonasPorDia(D.cfg.zonasPorDia);
+  if(r.cambio){D.cfg.zonasPorDia=r.z;fsSetConfig({zonasPorDia:r.z});}
+  if(n||r.cambio){
+    logEvento('sistema','','','Barrios unificados: '+n+' contacto'+(n===1?'':'s')+(r.cambio?' y las zonas de la ruta':''),'','');
+    if(n)toast(n+' contacto'+(n===1?'':'s')+' con el barrio escrito distinto quedaron unificados','ok');
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v9.27 — BUSCADOR EN DEUDORES
+// ═════════════════════════════════════════════════════════════════════
+var gDeuQ='';
+function filtrarListaDeudores(lista,q){
+  q=normTxt(q);if(!q)return lista;
+  return lista.filter(function(d){
+    var c=d.c||{};
+    return [c.nm,c.fan,c.bar,c.dir,c.tel,c.vend].some(function(x){return normTxt(x).indexOf(q)>=0;});
+  });
+}
+function deudoresListaHTML(lista){
+  var f=filtrarListaDeudores(lista,gDeuQ),h='';
+  if(gDeuQ)h+='<div style="font-size:11px;color:var(--muted);margin:2px 0 6px">'+f.length+' de '+lista.length+' deudor'+(lista.length===1?'':'es')+' · '+plata(f.reduce(function(t,d){return t+d.saldo;},0))+'</div>';
+  if(!f.length)return h+'<div class="empty">Ningún deudor coincide con "'+es(gDeuQ)+'".</div>';
+  agruparPorBarrio(f).forEach(function(g){
+    var totB=g.items.reduce(function(t,d){return t+d.saldo;},0);
+    h+=sepHTML('deu:'+g.barrio,{t:'&#128205; '+es(g.barrio),n:g.items.length,x:'<span style="font-size:12px;color:var(--red);font-weight:800">'+plata(totB)+'</span>'});
+    g.items.forEach(function(it){h+=tarjetaDeudor(it,'tab');});
+  });
+  return h;
+}
+function buscarDeudores(v){
+  gDeuQ=v||'';
+  var el=document.getElementById('deuLista');
+  if(el)el.innerHTML=deudoresListaHTML(deudores());
+  var x=document.getElementById('deuQx');if(x)x.style.display=gDeuQ?'':'none';
+}
+function limpiarBuscarDeudores(){
+  var i=document.getElementById('deuQ');if(i){i.value='';i.focus();}
+  buscarDeudores('');
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.1 — SEPARADORES PLEGABLES
+// Todas las líneas divisorias de las listas (Ronda, barrios, días, turnos)
+// son más grandes y se pueden plegar: tocando el separador se ocultan o se
+// muestran los que están debajo. Cada equipo recuerda qué dejó plegado.
+// Funciona sobre los elementos hermanos que siguen al separador, hasta el
+// próximo separador o una marca de fin (.sep-fin).
+// ═════════════════════════════════════════════════════════════════════
+var _sepEst=null;
+function sepEstado(){if(!_sepEst)_sepEst=lg('jsepPleg',{})||{};return _sepEst;}
+function sepHTML(key,o){
+  o=o||{};
+  var col=o.c||'var(--cyan)';
+  var h='<div class="sep-plg" data-sep="'+es(key)+'" onclick="togSep(this)" style="display:flex;align-items:center;gap:10px;margin:'+(o.m||'16px 0 10px')+';padding:11px 12px;border-radius:10px;background:var(--s1);border:1px solid var(--border);border-left:5px solid '+col+';cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent">';
+  h+='<span class="sep-ch" style="font-size:12px;color:'+col+';display:inline-block;width:12px;transition:transform .15s">&#9660;</span>';
+  h+='<span style="font-size:13.5px;font-weight:800;color:'+col+';text-transform:'+(o.tt||'uppercase')+';letter-spacing:.4px;min-width:0">'+(o.t||'')+'</span>';
+  if(o.n!==undefined&&o.n!==null)h+='<span style="font-size:11px;font-weight:800;color:'+col+';border:1px solid '+col+';border-radius:10px;padding:1px 8px">'+o.n+'</span>';
+  if(o.x)h+=o.x;
+  h+='<span style="flex:1"></span>';
+  h+='<span class="sep-oc" style="font-size:10px;color:var(--muted);display:none">plegado</span>';
+  if(o.r)h+=o.r;
+  h+='</div>';
+  return h;
+}
+function sepFinHTML(){return '<div class="sep-fin"></div>';}
+function aplicarSep(el){
+  var k=el.getAttribute('data-sep'),pleg=!!sepEstado()[k];
+  var n=el.nextElementSibling;
+  while(n&&!n.classList.contains('sep-plg')&&!n.classList.contains('sep-fin')){
+    n.classList.toggle('sep-hid',pleg);
+    n=n.nextElementSibling;
+  }
+  var ch=el.querySelector('.sep-ch');if(ch)ch.style.transform=pleg?'rotate(-90deg)':'';
+  var oc=el.querySelector('.sep-oc');if(oc)oc.style.display=pleg?'':'none';
+}
+function togSep(el){
+  var k=el.getAttribute('data-sep'),st=sepEstado();
+  if(st[k])delete st[k];else st[k]=1;
+  ls('jsepPleg',st);
+  aplicarSep(el);
+}
+function aplicarTodosSep(root){
+  var els=(root||document).querySelectorAll('.sep-plg');
+  for(var i=0;i<els.length;i++)aplicarSep(els[i]);
+}
+(function(){
+  try{
+    var st=document.createElement('style');st.textContent='.sep-hid{display:none!important}.sep-plg:active{opacity:.8}';
+    document.head.appendChild(st);
+    var pend=false;
+    var mo=new MutationObserver(function(){
+      if(pend)return;pend=true;
+      (window.requestAnimationFrame||setTimeout)(function(){pend=false;aplicarTodosSep();});
+    });
+    mo.observe(document.body||document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+})();
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.1 — CATÁLOGO Y LISTA DE PRECIOS DEL 04/12/2026
+// Pasa al catálogo guardado los precios, las cajas y los sabores exactos del
+// catálogo 2026-2027, con nombres y abreviaturas que no se presten a confusión
+// al pasar el pedido. Lo corre una sola vez el admin. Los productos que agregó
+// Jorge por su cuenta (que no están en la lista) se conservan al final.
+// Los sabores viejos quedan en "ant" para que los pedidos ya guardados se
+// sigan pudiendo abrir y editar.
+// ═════════════════════════════════════════════════════════════════════
+function migrarPreciosDic26(){
+  if(!D.user||D.user.r!=='admin'||!CFG_CARGADA)return;
+  if((Number(D.cfg.preciosDic26)||0)>=1)return;
+  var ps=D.cfg.productos;
+  if(!ps||!ps.length){D.cfg.preciosDic26=1;fsSetConfig({preciosDic26:1});return;}
+  var idsDef={};PRODUCTOS_DEF.forEach(function(p){idsDef[p.id]=1;});
+  var porId={};ps.forEach(function(p){porId[p.id]=p;});
+  var subieron=0,nuevos=[];
+  var lista=PRODUCTOS_DEF.map(function(d){
+    var v=porId[d.id];
+    if(!v)nuevos.push(d.n);
+    else if(Number(v.p||0)!==d.p)subieron++;
+    return JSON.parse(JSON.stringify(d));
+  });
+  var propios=ps.filter(function(p){return !idsDef[p.id];});
+  lista=lista.concat(propios);
+  D.cfg.productos=lista;D.cfg.preciosDic26=1;
+  fsSetConfig({productos:lista,preciosDic26:1});
+  logEvento('sistema','','','Lista de precios 04/12/2026: '+subieron+' precios actualizados'+(nuevos.length?', nuevos: '+nuevos.join(', '):''),'','');
+  toast('Catálogo y precios actualizados a la lista del 04/12/2026'+(nuevos.length?' · '+nuevos.length+' producto'+(nuevos.length>1?'s':'')+' nuevo'+(nuevos.length>1?'s':''):''),'ok');
 }

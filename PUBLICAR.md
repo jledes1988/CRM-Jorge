@@ -1,3 +1,54 @@
+# CRM-Jorge — Versión 10.1 · Lista de precios 04/12/2026 y separadores plegables
+
+**Cambiaron `app.js` y `sw.js`.** Subí los 4 archivos del .zip igual que siempre.
+Para verificar: en el login tiene que decir **10.1 - 10/12/2026**.
+Esta versión incluye también todo lo de la 9.27 (barrios unificados y buscador en Deudores, más abajo).
+
+## Catálogo y precios del 04/12/2026
+**La primera vez que entres como admin (JL)** el catálogo se actualiza solo y aparece un aviso.
+- Todos los precios por caja de la lista nueva: impulsivos, postres y bombones, baldes y latas.
+- Producto nuevo: **Alfajor Helado Seichoc** (caja x8, impulsivos).
+- Sabores exactos del catálogo 2026-2027. Ejemplos: Bomboncitos suma Seichoc; el Pote Gelato suma
+  Seichoc; la Copa x220 queda Cookies / Seibom Americana y Frutilla / Seibom Chocolate y DDL;
+  los baldes de 3 y 5 Lt pasan a las 6 combinaciones del catálogo; el balde de 2 Lt a sus 2 combinaciones.
+- El texto del pedido para WhatsApp sale con nombres completos ("palito seibom cookies",
+  "balde 3 lt banana flan granizado") en vez de abreviaturas.
+- Balde Gelato 2 Lt: caja x9, se puede pedir suelto por balde.
+- Pote Vegano: caja x8 (antes x12).
+- Los productos que hayas agregado vos y que no están en la lista se conservan.
+- Los pedidos ya guardados se siguen abriendo. Solo un renglón con un sabor que ya no existe
+  (por ejemplo un balde de un solo gusto) avisa que no se puede recuperar al editarlo.
+
+## Separadores plegables
+Las líneas divisorias son más grandes y se pliegan tocándolas (▼ / ▶):
+Ronda (Falta preguntar / No piden / Ya pidieron, con cantidad y total), Deudores por barrio,
+Pedidos y Pagos por día, Gira por barrio, semana tipo, inacción, seguimiento y retiros.
+Cada teléfono recuerda lo que dejaste plegado.
+
+---
+
+# CRM-Jorge — Versión 9.27 · Barrios unificados y buscador en Deudores
+
+**Cambiaron `app.js` y `sw.js`.** Subí los 4 archivos del .zip igual que siempre.
+Para verificar: en el login tiene que decir **9.27 - 04/12/2026**.
+
+## Barrios: un solo nombre por barrio
+"Bo.General Paz", "B° Gral. Paz", "general paz" y "General Paz" ahora son el mismo barrio:
+**General Paz**. La regla: el nombre de la lista, sin "Bo."/"B°"/"Barrio", con sus tildes
+(Argüello, Nueva Córdoba, Villa Cornú) y con mayúsculas prolijas.
+- La lista de sugerencias ya no tiene repetidos.
+- Lo que se escriba distinto de ahora en adelante se guarda con el nombre unificado.
+- **La primera vez que entres como admin (JL)**, el sistema corrige en la base todos los
+  contactos viejos y las zonas de la ruta por día. Aparece un aviso con cuántos corrigió.
+  Hay que entrar como admin una vez para que quede guardado para todos.
+- Informes por barrio, deudores, reparto y ruta agrupan ya unificado.
+
+## Buscador en Deudores
+En **Ventas › Deudores** hay una barra para buscar por nombre, negocio, barrio, dirección,
+teléfono o vendedor. Muestra cuántos coinciden y cuánto deben entre todos. La ✕ limpia.
+
+---
+
 # CRM-Jorge — Versión 9.26 · Enviar el pedido por WhatsApp sin editarlo
 
 **Solo cambió `app.js`.** Subí los 4 archivos del .zip igual que siempre.
