@@ -1,3 +1,19 @@
+# CRM-Jorge — Versión 10.4 · Vuelven las abreviaciones de siempre
+
+**Cambió `app.js` (y `sw.js`).** En el login tiene que decir **10.4 - 15/12/2026**.
+**Entrá una vez como JL**: el catálogo recupera las abreviaciones y aparece un aviso.
+
+- Todas las abreviaciones del pedido a fábrica vuelven a ser las de antes (paf, pau, pal crema fru,
+  pal seibom cookie, almendrado, premium ddl, etc.).
+- Los sabores y productos nuevos quedan **sin abreviación**, para que la completes vos en
+  Config › Abrir catálogo. Mientras esté vacía, el pedido muestra el nombre del producto y el sabor.
+  Quedaron vacíos: Seitu Fan Naranja, Copa Seibom Chocolate y DDL, Bomboncitos Seichoc,
+  Carita Chocolate y Vainilla, Friski, Alfajor Seichoc, Pote Gelato Seichoc, las 4 cajas surtidas
+  y los baldes de 2, 3 y 5 Lt (sabores nuevos).
+- Si alguna la habías cambiado a mano después de la 10.1, se respeta.
+
+---
+
 # CRM-Jorge — Versión 10.3 · Forma de venta dentro de cada producto del catálogo
 
 **Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.3 - 15/12/2026**.
