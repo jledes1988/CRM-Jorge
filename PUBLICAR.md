@@ -1,3 +1,16 @@
+# CRM-Jorge — Versión 10.3 · Forma de venta dentro de cada producto del catálogo
+
+**Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.3 - 15/12/2026**.
+
+- Se quitó la tarjeta suelta "Formas de venta" de Config.
+- La forma de venta ahora está en **Config › Abrir catálogo**: en la lista se ve debajo de cada
+  producto, y al tocarlo se edita en "Forma de venta": tipo (libre, caja cerrada, caja surtida
+  armada, completar la caja, por unidad con cantidades fijas), cantidades permitidas, el texto que
+  ve el vendedor y "No se carga suelto".
+- Las reglas siguen controlando el pedido igual que en la 10.2.
+
+---
+
 # CRM-Jorge — Versión 10.2 · Formas de venta y fecha de entrega por ciclo
 
 **Cambiaron `app.js` y `sw.js`.** Subí los 4 archivos del .zip (con la sesión de GitHub iniciada).

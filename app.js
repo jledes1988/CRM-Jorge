@@ -4,7 +4,7 @@
 
 // Version de la app: actualizar en CADA entrega para poder verificar
 // que version tiene cargada cada dispositivo (login y Config > Debug)
-var VERSION='10.2 - 15/12/2026';
+var VERSION='10.3 - 15/12/2026';
 
 var ET=['Nuevo Prospecto','Contactado','Propuesta Enviada','Sin Respuesta','Negociacion','Cliente Activo'];
 var SA=['No Le Interesa','Perdido'];
@@ -5672,6 +5672,7 @@ function abrirCatalogo(){
       h+='<div style="font-size:11px;color:var(--muted)">'+es(p.u)+' · '+(p.sab||[]).length+' sabor'+((p.sab||[]).length!==1?'es':'')+(Number(p.fr)>1?' · suelto x '+es(p.fu||'unidad'):'')+(p.baja?' · <span style="color:var(--orange)">DISCONTINUADO</span>':'')+'</div></div>';
       h+='<div style="font-size:13px;font-weight:700;color:var(--green)">'+plata(p.p)+'</div>';
       h+='<span style="color:var(--muted)">&rsaquo;</span></div>';
+      if(fvDe(p)||p.oculto)h+='<div onclick="editarProducto(\''+p.id+'\')" style="font-size:11px;color:var(--yellow,#fbbf24);padding:0 0 7px;margin-top:-4px;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer">'+(fvDe(p)?'&#9888; Forma de venta: '+es(fvTexto(p)):'')+(p.oculto?(fvDe(p)?'<br>':'')+'<span style="color:var(--red)">No se carga suelto: va en la caja surtida (queda para pedidos viejos)</span>':'')+'</div>';
     });
   });
   oMod('Catalogo de productos',h);
@@ -5696,6 +5697,7 @@ function editarProducto(pid){
   h+='<div class="fg"><label class="fl">Como se llama cada uno</label><input class="fi" id="cpFu" value="'+es(p.fu||'')+'" placeholder="caja x8 / unidad"></div>';
   h+='</div>';
   if(Number(p.fr)>1)h+='<div style="font-size:11px;color:var(--cyan);margin:-4px 0 10px">Suelto queda a '+plata(Math.round(Number(p.p||0)/Number(p.fr)))+' cada '+es(p.fu||'unidad')+'.</div>';
+  h+=formaVentaEditorHTML(p);
   h+='<div class="fg"><label class="fl">Linea</label><select class="fi" id="cpL">'+['Impulsivos','Postres','Granel'].map(function(l){return '<option'+(p.linea===l?' selected':'')+'>'+l+'</option>';}).join('')+'</select></div>';
   h+='<div class="div"></div><div class="fl">SABORES <span style="font-size:10px;color:var(--muted)">(cada uno con su abreviacion para el pedido)</span></div>';
   h+='<div style="font-size:11px;color:var(--muted);background:var(--s2);border-radius:var(--rsm);padding:8px 10px;margin-bottom:10px;line-height:1.45">Regla: si dos variantes <b>valen lo mismo</b>, van como sabores de este producto. Si <b>valen distinto</b>, hay que hacer un producto aparte — cada producto tiene un solo precio.</div>';
@@ -5747,6 +5749,7 @@ function guardarProducto(pid){
   else{delete p.fr;delete p.fu;}
   p.sab=leerSaboresForm().filter(function(x){return x.s||x.a;});
   if(!p.sab.length)p.sab=[{s:'',a:p.n}];
+  leerFormaVentaForm(p);
   D.cfg.productos=ps;guardarCatalogo();
   toast('Producto guardado','ok');
   abrirCatalogo();
@@ -7052,7 +7055,6 @@ function renderGCfg(){
   h+='<div style="font-size:12px;color:var(--muted);margin-bottom:12px">Precios, productos, sabores y las abreviaciones que se usan en el pedido a fabrica. Todo editable.</div>';
   h+='<button class="btn sec" onclick="abrirCatalogo()" style="margin:0">Abrir catalogo</button>';
   h+='</div>';
-  h+=formasVentaHTML();
 
   h+='<div class="card"><div class="ct">RECLASIFICAR CLIENTES</div>';
   h+='<div style="font-size:12px;color:var(--muted);margin-bottom:12px">Pasar contactos de Cliente Activo a prospecto. Filtra por vendedor y elegis si incluis a los que ya compraron. Siempre muestra la lista antes de aplicar.</div>';
@@ -11750,4 +11752,28 @@ function guardarCambioEntrega(n,normal){
   logEvento('sistema','','','Entrega del ciclo del '+fCorta(n)+': '+(f===n?'vuelve al día normal':'pasa al '+diaSem(f)+' '+fCorta(f))+(mov?' ('+mov+' pedidos movidos)':''),vieja,f);
   cMod();toast('Entrega del '+diaSem(f)+' '+fCorta(f)+' guardada'+(mov?' · '+mov+' pedido'+(mov>1?'s':'')+' movido'+(mov>1?'s':''):''),'ok');
   try{renderGCfg();}catch(e){}
+}
+
+// v10.2: la forma de venta se ve y se edita en cada producto del catálogo (Config › Abrir catálogo)
+var FV_TIPOS=[['','Libre (cajas y sueltos sin reglas)'],['caja','Solo caja cerrada'],['combo','Caja surtida armada (composición fija)'],['completar','Sabores a disponibilidad, completando la caja'],['unidades','Por unidad, solo ciertas cantidades']];
+function formaVentaEditorHTML(p){
+  var f=fvDe(p)||{};
+  var h='<div class="div"></div><div class="fl">FORMA DE VENTA <span style="font-size:10px;color:var(--muted)">(el pedido no se guarda ni se envía si no la respeta)</span></div>';
+  h+='<div class="fg"><select class="fi" id="cpFvT" onchange="document.getElementById(\'cpFvPw\').style.display=this.value===\'unidades\'?\'\':\'none\'">'+FV_TIPOS.map(function(t){return '<option value="'+t[0]+'"'+((f.t||'')===t[0]?' selected':'')+'>'+t[1]+'</option>';}).join('')+'</select></div>';
+  h+='<div class="fg" id="cpFvPw" style="'+(f.t==='unidades'?'':'display:none')+'"><label class="fl">Cantidades permitidas por unidad <span style="font-size:10px;color:var(--muted)">(separadas por coma, ej: 4,6)</span></label><input class="fi" id="cpFvP" value="'+es((f.permitidos||[]).join(','))+'"></div>';
+  h+='<div class="fg"><label class="fl">Cómo se explica al vendedor</label><textarea class="fi fta" id="cpFvTxt" rows="2" placeholder="Ej: Caja x6 armada: 3 Clásico y 3 Blanco">'+es(f.txt||'')+'</textarea></div>';
+  h+='<div class="sr"><span style="font-size:12.5px">No se carga suelto <span style="font-size:11px;color:var(--muted)">(va dentro de una caja surtida; queda para los pedidos viejos)</span></span><label class="sw"><input type="checkbox" id="cpOc"'+(p.oculto?' checked':'')+'><span class="sl3"></span></label></div>';
+  return h;
+}
+function leerFormaVentaForm(p){
+  var t=(document.getElementById('cpFvT')||{}).value||'';
+  if(!t)delete p.fv;
+  else{
+    var fv={t:t,txt:((document.getElementById('cpFvTxt')||{}).value||'').trim()};
+    if(t==='unidades')fv.permitidos=String((document.getElementById('cpFvP')||{}).value||'').split(/[,; ]+/).map(Number).filter(function(n){return n>0;});
+    if(t==='completar'&&!(Number(p.fr)>1))toast('Para "completar la caja" cargá cuántos entran en la caja (fraccionado)','err');
+    p.fv=fv;
+  }
+  var oc=document.getElementById('cpOc');
+  if(oc&&oc.checked)p.oculto=true;else delete p.oculto;
 }
