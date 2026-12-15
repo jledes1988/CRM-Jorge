@@ -1,3 +1,29 @@
+# CRM-Jorge — Versión 10.2 · Formas de venta y fecha de entrega por ciclo
+
+**Cambiaron `app.js` y `sw.js`.** Subí los 4 archivos del .zip (con la sesión de GitHub iniciada).
+En el login tiene que decir **10.2 - 15/12/2026**. Incluye todo lo de la 10.1 y la 9.27.
+**Entrá una vez como JL**: se aplican los precios, los barrios y las formas de venta.
+
+## Formas de venta (Config › Formas de venta, y en cada producto del pedido)
+El pedido **no se puede guardar ni enviar** si no respeta estos formatos:
+1. **Caja Torta Helada Surtida** x6: 2 Cookies, 2 Bombón, 2 Isabella.
+2. **Caja Bombón Escocés Surtido** x6: 3 negro (clásico), 2 nevado, 1 pistacho.
+3. **Caja Alfajor Helado Surtido** x6: 3 Clásico y 3 Blanco.
+4. **Caja Almendrado y Tricolor Surtido** x6: 3 y 3.
+5. **Pote Gelato 0,750**: sabores a disponibilidad, los sueltos completan la caja de 8.
+6. **Bomboncitos**: sabores a disponibilidad, los packs sueltos completan la caja de 8.
+7. **Frambuesas y Arándanos**: por unidad, 4 o 6 de cada uno (o caja de 12). Sugerido: caja surtida 6 y 6.
+8. **Alfajor Seichoc**: caja x8 cerrada.
+Los productos sueltos que ahora van en caja surtida (tortas, escoceses, alfajor x8, almendrado,
+tricolor) ya no aparecen para cargar, pero siguen en los pedidos viejos.
+
+## Fecha de entrega de cada ciclo (Config, solo admin)
+Lista de las próximas entregas con un botón **Cambiar**. Al mover una entrega (hasta 6 días
+antes o después): se mueven el cierre de ese ciclo y la apertura del siguiente, la Ronda, los
+pedidos pendientes de esa entrega y los ciclos que muestran los informes. "Volver al día normal" lo deshace.
+
+---
+
 # CRM-Jorge — Versión 10.1 · Lista de precios 04/12/2026 y separadores plegables
 
 **Cambiaron `app.js` y `sw.js`.** Subí los 4 archivos del .zip igual que siempre.

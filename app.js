@@ -4,7 +4,7 @@
 
 // Version de la app: actualizar en CADA entrega para poder verificar
 // que version tiene cargada cada dispositivo (login y Config > Debug)
-var VERSION='10.1 - 10/12/2026';
+var VERSION='10.2 - 15/12/2026';
 
 var ET=['Nuevo Prospecto','Contactado','Propuesta Enviada','Sin Respuesta','Negociacion','Cliente Activo'];
 var SA=['No Le Interesa','Perdido'];
@@ -39,28 +39,33 @@ var PRODUCTOS_DEF=[
   {id:'i09',n:'Copa Helada x 220 cc',u:'caja x12',p:27654,pvs:4000,linea:'Impulsivos',sab:[{s:'Cookies (americana, salsa de DDL y cookies)',a:'copa 220 cookies',ant:['copa 220 cookie','Cookie']},{s:'Seibom Americana y Frutilla',a:'copa 220 seibom americana y frutilla',ant:['copa 220 fru','Frutilla']},{s:'Seibom Chocolate y Dulce de Leche',a:'copa 220 seibom chocolate y ddl'}]},
   {id:'i10',n:'Copita x 110 cc',u:'caja x24',p:28915,pvs:2200,linea:'Impulsivos',sab:[{s:'',a:'copita 110',ant:['copita 110']}]},
   {id:'i11',n:'Cono Tu',u:'caja x14',p:30836,pvs:4300,linea:'Impulsivos',sab:[{s:'Dulce de Leche',a:'cono tu dulce de leche',ant:['cono tu ddl']},{s:'Americana',a:'cono tu americana',ant:['cono tu amer']}]},
-  {id:'i12',n:'Pack Bomboncitos Seibom 180 g',u:'caja x8',p:53762,pvs:10500,linea:'Impulsivos',sab:[{s:'Americana',a:'bomboncitos americana',ant:['bombocito amer']},{s:'Pistacho',a:'bomboncitos pistacho',ant:['bombocito pistacho']},{s:'Menta',a:'bomboncitos menta',ant:['bombocito menta']},{s:'Dulce de Leche',a:'bomboncitos dulce de leche',ant:['bombocito ddl']},{s:'Seichoc',a:'bomboncitos seichoc'}]},
+  {id:'i12',n:'Pack Bomboncitos Seibom 180 g',u:'caja x8',p:53762,pvs:10500,fr:8,fu:'pack',fv:{t:'completar',txt:'Caja x8 surtida a disponibilidad: los packs sueltos de cualquier sabor tienen que completar la caja de 8.'},linea:'Impulsivos',sab:[{s:'Americana',a:'bomboncitos americana',ant:['bombocito amer']},{s:'Pistacho',a:'bomboncitos pistacho',ant:['bombocito pistacho']},{s:'Menta',a:'bomboncitos menta',ant:['bombocito menta']},{s:'Dulce de Leche',a:'bomboncitos dulce de leche',ant:['bombocito ddl']},{s:'Seichoc',a:'bomboncitos seichoc'}]},
   {id:'i13',n:'Palito Carita Giovi',u:'caja x20',p:22006,pvs:2000,linea:'Impulsivos',sab:[{s:'Frutilla y Americana',a:'carita frutilla y americana',ant:['carita frut','Frutilla']},{s:'Chocolate y Vainilla',a:'carita chocolate y vainilla'},{s:'Americana y Crema del Cielo',a:'carita americana y crema del cielo',ant:['carita cielo','Crema del Cielo']}]},
   {id:'i14',n:'Palito Seibom',u:'caja x16',p:30388,pvs:3500,linea:'Impulsivos',sab:[{s:'Almendras',a:'palito seibom almendras',ant:['pal seibom almendras']},{s:'Cookies',a:'palito seibom cookies',ant:['pal seibom cookie','Cookie']},{s:'Blanco',a:'palito seibom blanco',ant:['pal seibom blanco']}]},
   {id:'i15',n:'Palito Seibom Dubai',u:'caja x14',p:47042,pvs:5500,linea:'Impulsivos',sab:[{s:'Pistacho y Chocolate',a:'palito seibom dubai pistacho',ant:['pal seibom pistacho','']}]},
   {id:'i16',n:'Palito Friski / Extra Ácido',u:'caja x24',p:21249,pvs:1700,linea:'Impulsivos',sab:[{s:'Friski Americana y Frutilla al agua',a:'palito friski'},{s:'Extra Ácido Blueberry y Tutti Frutti',a:'palito extra acido',ant:['pal acid','']}]},
-  {id:'i17',n:'Alfajor Helado Seichoc',u:'caja x8',p:17283,pvs:4300,linea:'Impulsivos',sab:[{s:'Chocolate y maní',a:'alfajor seichoc unidad'}]},
-  {id:'p20',n:'Pote Fruti Frozen Frambuesas Bañadas',u:'caja x12',p:76429,pvs:12000,fr:12,fu:'unidad',linea:'Impulsivos',sab:[{s:'Frambuesas en dos chocolates 150 g',a:'pote frambuesas banadas',ant:['frambuesa','']}]},
-  {id:'p23',n:'Pote Fruti Frozen Arándanos Bañados',u:'caja x12',p:76430,pvs:12000,fr:12,fu:'unidad',linea:'Impulsivos',sab:[{s:'Arándanos en chocolate 160 g',a:'pote arandanos banados',ant:['arandano','']}]},
+  {id:'i17',n:'Alfajor Helado Seichoc',u:'caja x8',p:17283,pvs:4300,fv:{t:'caja',txt:'Caja x8 cerrada.'},linea:'Impulsivos',sab:[{s:'Chocolate y maní',a:'caja alfajor helado seichoc x8',ant:['alfajor seichoc unidad']}]},
+  {id:'p20',n:'Pote Fruti Frozen Frambuesas Bañadas',u:'caja x12',p:76429,pvs:12000,fr:12,fu:'unidad',fv:{t:'unidades',permitidos:[4,6],txt:'Por unidad: 4 o 6 (o la caja de 12). Intentar caja x12 surtida: 6 frambuesas y 6 arándanos.'},linea:'Impulsivos',sab:[{s:'Frambuesas en dos chocolates 150 g',a:'pote frambuesas banadas',ant:['frambuesa','']}]},
+  {id:'p23',n:'Pote Fruti Frozen Arándanos Bañados',u:'caja x12',p:76430,pvs:12000,fr:12,fu:'unidad',fv:{t:'unidades',permitidos:[4,6],txt:'Por unidad: 4 o 6 (o la caja de 12). Intentar caja x12 surtida: 6 arándanos y 6 frambuesas.'},linea:'Impulsivos',sab:[{s:'Arándanos en chocolate 160 g',a:'pote arandanos banados',ant:['arandano','']}]},
   // ── POSTRES Y BOMBONES (precio por caja; se vende suelto por pack o unidad)
-  {id:'p01',n:'Pack Almendrado x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack almendrado x8',ant:['almendrado']}]},
-  {id:'p02',n:'Pack Tricolor x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack tricolor x8',ant:['tricolor']}]},
+  // ── CAJAS SURTIDAS (v10.2): única forma de venta de tortas, escoceses, alfajores, almendrado y tricolor
+  {id:'c01',n:'Caja Torta Helada Surtida',u:'caja x6',p:67957,linea:'Postres',fv:{t:'combo',txt:'Caja x6 armada: 2 Cookies, 2 Bombón y 2 Isabella. No se vende en otro formato.'},sab:[{s:'2 Cookies, 2 Bombón y 2 Isabella',a:'caja torta surtida (2 cookies, 2 bombon, 2 isabella)'}]},
+  {id:'c02',n:'Caja Bombón Escocés Surtido',u:'caja x6',p:69881,linea:'Postres',fv:{t:'combo',txt:'Caja x6 packs armada: 3 negro (clásico), 2 nevado y 1 pistacho. No se vende en otro formato.'},sab:[{s:'3 Negro (clásico), 2 Nevado y 1 Pistacho',a:'caja escoces surtido (3 negro, 2 nevado, 1 pistacho)'}]},
+  {id:'c03',n:'Caja Alfajor Helado Surtido',u:'caja x6',p:69881,linea:'Postres',fv:{t:'combo',txt:'Caja x6 packs armada: 3 Clásico y 3 Blanco. No se vende en otro formato.'},sab:[{s:'3 Clásico y 3 Blanco',a:'caja alfajor surtido (3 clasico, 3 blanco)'}]},
+  {id:'c04',n:'Caja Almendrado y Tricolor Surtido',u:'caja x6',p:55834,linea:'Postres',fv:{t:'combo',txt:'Caja x6 packs armada: 3 Almendrado y 3 Tricolor. No se vende en otro formato.'},sab:[{s:'3 Almendrado y 3 Tricolor',a:'caja almendrado y tricolor surtido (3 y 3)'}]},
+  {id:'p01',oculto:true,n:'Pack Almendrado x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack almendrado x8',ant:['almendrado']}]},
+  {id:'p02',oculto:true,n:'Pack Tricolor x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack tricolor x8',ant:['tricolor']}]},
   {id:'p03',n:'Pack Bombón Suizo x8',u:'caja x6',p:62844,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack bombon suizo x8',ant:['suizo']}]},
-  {id:'p04',n:'Pack Bombón Escocés Clásico y Nevado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack escoces clasico y nevado x8',ant:['escoces cla y nev']}]},
-  {id:'p05',n:'Pack Bombón Escocés Pistacho x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack escoces pistacho x8',ant:['escoces pistacho']}]},
+  {id:'p04',oculto:true,n:'Pack Bombón Escocés Clásico y Nevado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack escoces clasico y nevado x8',ant:['escoces cla y nev']}]},
+  {id:'p05',oculto:true,n:'Pack Bombón Escocés Pistacho x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'pack escoces pistacho x8',ant:['escoces pistacho']}]},
   {id:'p06',n:'Mini Torta Helada Cookies x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Americana, DDL y cookies',a:'pack mini torta cookies x8',ant:['mini torta cookies','']}]},
-  {id:'p07',n:'Pack Alfajor Helado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Clásico (baño chocolate, relleno DDL)',a:'pack alfajor helado clasico x8',ant:['alfajor clasico','Clasico']},{s:'Blanco (baño chocolate blanco, relleno DDL)',a:'pack alfajor helado blanco x8',ant:['alfajor blanco','Blanco']}]},
+  {id:'p07',oculto:true,n:'Pack Alfajor Helado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Clásico (baño chocolate, relleno DDL)',a:'pack alfajor helado clasico x8',ant:['alfajor clasico','Clasico']},{s:'Blanco (baño chocolate blanco, relleno DDL)',a:'pack alfajor helado blanco x8',ant:['alfajor blanco','Blanco']}]},
   {id:'p08',n:'Pack Alfajor Seichoc x8',u:'caja x6',p:85401,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Chocolate y maní',a:'pack alfajor seichoc x8',ant:['alfajor seichoc','']}]},
   {id:'p10',n:'Pack Tricolor Funcional Diet Fun (Cormillot)',u:'caja x6',p:86951,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'',a:'pack tricolor funcional diet fun',ant:['tricolor diet']}]},
-  {id:'p11',n:'Torta Helada Isabella / Cookies',u:'caja x8',p:67957,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Isabella Frutilla y Dulce de Leche',a:'torta isabella frutilla y ddl',ant:['torta isabella fru','Frutilla y Vainilla']},{s:'Cookies',a:'torta helada cookies',ant:['torta cookies']}]},
-  {id:'p12',n:'Torta Helada Bombón / Lemon Pie',u:'caja x6',p:67957,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Bombón',a:'torta helada bombon',ant:['torta bombon','Bombon']},{s:'Lemon Pie',a:'torta helada lemon pie',ant:['torta lemon pie']}]},
+  {id:'p11',oculto:true,n:'Torta Helada Isabella / Cookies',u:'caja x8',p:67957,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Isabella Frutilla y Dulce de Leche',a:'torta isabella frutilla y ddl',ant:['torta isabella fru','Frutilla y Vainilla']},{s:'Cookies',a:'torta helada cookies',ant:['torta cookies']}]},
+  {id:'p12',oculto:true,n:'Torta Helada Bombón / Lemon Pie',u:'caja x6',p:67957,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Bombón',a:'torta helada bombon',ant:['torta bombon','Bombon']},{s:'Lemon Pie',a:'torta helada lemon pie',ant:['torta lemon pie']}]},
   {id:'p13',n:'Pote 0,750 Lts Sin Gluten (clásicos)',u:'caja x6',p:53158,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Dulce de Leche y Chocolate',a:'pote sin gluten ddl y chocolate',ant:['pote choco ddl','Choc y DDL']},{s:'Frutilla y Americana',a:'pote sin gluten frutilla y americana',ant:['pote fru amer']},{s:'Limón',a:'pote sin gluten limon',ant:['pote limon','Limon']}]},
-  {id:'p14',n:'Pote Gelato Premium 0,750 Lts',u:'caja x8',p:53156,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Seichoc',a:'pote gelato seichoc'},{s:'Super Chocolate',a:'pote gelato super chocolate',ant:['premium choco']},{s:'Dulce de Leche Granizado',a:'pote gelato ddl granizado',ant:['premium ddl','DDL Granizado']},{s:'Frutilla a la Crema',a:'pote gelato frutilla a la crema',ant:['premium fru']},{s:'Crema Cookies',a:'pote gelato crema cookies',ant:['premium cookies','Crema Cookies con DDL']}]},
+  {id:'p14',n:'Pote Gelato Premium 0,750 Lts',u:'caja x8',p:53156,fr:8,fu:'unidad',fv:{t:'completar',txt:'Caja x8 surtida a disponibilidad: los potes sueltos de cualquier sabor tienen que completar la caja de 8.'},linea:'Postres',sab:[{s:'Seichoc',a:'pote gelato seichoc'},{s:'Super Chocolate',a:'pote gelato super chocolate',ant:['premium choco']},{s:'Dulce de Leche Granizado',a:'pote gelato ddl granizado',ant:['premium ddl','DDL Granizado']},{s:'Frutilla a la Crema',a:'pote gelato frutilla a la crema',ant:['premium fru']},{s:'Crema Cookies',a:'pote gelato crema cookies',ant:['premium cookies','Crema Cookies con DDL']}]},
   {id:'p15',n:'Pote Dubai 360 cc',u:'caja x8',p:59771,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Pistacho y Chocolate',a:'pote dubai pistacho y chocolate',ant:['pote dubai']}]},
   {id:'p16',n:'Pote 0,750 Lts Vegano',u:'caja x8',p:53173,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Chocolate con almendras y Vainilla',a:'pote vegano chocolate almendras y vainilla',ant:['pote vegano','Choc con Almendras y Vainilla']}]},
   {id:'p17',n:'Pote Funcional Cormillot 360 cc',u:'caja x6',p:64552,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Vainilla y Chocolate',a:'pote funcional cormillot vainilla y chocolate',ant:['cormillot choco','Chocolate y Vainilla']}]},
@@ -1269,7 +1274,8 @@ function startApp(){
   try{repararEsP();}catch(e){debugLog('error','reparar clientes trabados: '+e.message);}                // destraba los que quedaron como clientes por el bug viejo
   try{migrarFraccionProductos();}catch(e){debugLog('error','fraccion de productos: '+e.message);}
   try{migrarPreciosSet26();}catch(e){debugLog('error','lista de precios: '+e.message);}
-  try{migrarPreciosDic26();}catch(e){debugLog('error','lista de precios dic: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
+  try{migrarPreciosDic26();}catch(e){debugLog('error','lista de precios dic: '+e.message);}
+  try{migrarFormasVenta();}catch(e){debugLog('error','formas de venta: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
   try{sincronizarClientesConPedidos();}catch(e){debugLog('error','clientes con pedido: '+e.message);}
   try{revisarClientesInactivos();}catch(e){debugLog('error','regla de clientes inactivos: '+e.message);}
   setTimeout(function(){try{migrarProspeccionMiercoles();}catch(e){debugLog('error','prospeccion miercoles: '+e.message);}},3000);
@@ -1371,7 +1377,7 @@ function renderVH(){
   var misVis=D.vis.filter(function(v){return !D.user||v.vend===D.user.n;});
   var h='';
   // El dia de cierre del ciclo (entrega) se destaca el informe para la junta
-  var _cierre=new Date().getDay()===diaEntrega()||new Date().getDay()===(diaEntrega()+1)%7;
+  var _cierre=today()===proximaEntrega()||today()===sumarDias(finDeCicloHasta(sumarDias(today(),-1)),1);
   h+='<button class="btn'+(_cierre?'':' sec')+'" onclick="abrirInformeVendedor()" style="margin:0 0 12px">&#128196; Mi informe semanal para la junta'+(_cierre?' · cierra el ciclo':'')+'</button>';
 
   // Seguimiento pendiente: la segunda visita es donde se define la venta
@@ -4845,21 +4851,7 @@ function ordenarPorCercania(cs){
 }
 function diaEntrega(){ var n=D.cfg&&D.cfg.diaEntrega; return (n>=0&&n<=6)?n:3; }   // 3 = miercoles
 // Proximo dia de entrega a partir de hoy (si hoy es el dia, es hoy)
-function proximaEntrega(desde){
-  var d=desde?new Date(desde+'T12:00:00'):new Date();
-  var obj=diaEntrega();
-  var delta=(obj-d.getDay()+7)%7;
-  d.setDate(d.getDate()+delta);
-  return fechaLocal(d);
-}
-// La ventana de toma de pedidos del ciclo actual: desde el dia siguiente a la
-// ultima entrega, hasta la proxima entrega.
-function cicloActual(){
-  var hasta=proximaEntrega();
-  var d=new Date(hasta+'T12:00:00');
-  d.setDate(d.getDate()-6);
-  return {desde:fechaLocal(d), hasta:hasta};
-}
+// v10.2: proximaEntrega y cicloActual pasaron al módulo de fechas de entrega especiales (al final)
 function estadoPedido(p){ return p.estado||'entregado'; }
 function pedidoEntregado(p){ return estadoPedido(p)==='entregado'; }
 function pedidosPendientes(){
@@ -5034,8 +5026,9 @@ function totalPedido(){
   return tot;
 }
 function totalPedidoHTML(){
+  var _fv=erroresFormaVentaHTML();
   var n=Object.keys(pedActual.items).length+Object.keys(pedActual.frac||{}).length;
-  return '<span style="font-size:12px;color:var(--muted)">'+n+' renglon'+(n!==1?'es':'')+'</span> <span style="font-size:20px;font-weight:900;color:var(--green);margin-left:8px">'+plata(totalPedido())+'</span>';
+  return _fv+'<span style="font-size:12px;color:var(--muted)">'+n+' renglon'+(n!==1?'es':'')+'</span> <span style="font-size:20px;font-weight:900;color:var(--green);margin-left:8px">'+plata(totalPedido())+'</span>';
 }
 function renderPedido(){
   var c=D.cli.find(function(x){return x.id===pedActual.cid;});if(!c)return;
@@ -5060,10 +5053,12 @@ function renderPedido(){
   // Productos de la linea, un renglon por sabor
   h+='<div style="max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch">';
   var hay=false;
-  productos().filter(function(p){return p.linea===pedActual.linea&&!p.baja;}).forEach(function(p){
+  productos().filter(function(p){return p.linea===pedActual.linea&&productoVisibleEnPedido(p);}).forEach(function(p){
     hay=true;
-    var fq=fracDe(p);
+    var fq=fvDe(p)&&(fvDe(p).t==='combo'||fvDe(p).t==='caja')?null:fracDe(p);
     h+='<div style="margin-bottom:8px"><div style="font-size:12px;font-weight:800">'+es(p.n)+' <span style="font-weight:400;color:var(--muted)">'+es(p.u)+' · '+plata(p.p)+'</span></div>';
+    if(fvDe(p))h+='<div style="font-size:10.5px;color:var(--yellow,#fbbf24);padding-left:8px;margin:1px 0 2px">&#9888; '+es(fvTexto(p))+'</div>';
+    if(p.oculto)h+='<div style="font-size:10.5px;color:var(--red);padding-left:8px">Ya no se vende así: pasalo a la caja surtida.</div>';
     if(fq)h+='<div style="font-size:10px;color:var(--cyan);padding-left:8px">Suelto: '+es(plu(fq.fu,2))+' · '+plata(fq.pu)+' c/u ('+fq.fr+' por caja)</div>';
     if(fq)h+='<div style="display:flex;gap:8px;padding-left:8px;margin-top:3px"><span style="flex:1"></span><span style="width:62px;text-align:center;font-size:9px;color:var(--muted);text-transform:uppercase">Cajas</span><span style="width:62px;text-align:center;font-size:9px;color:var(--muted);text-transform:uppercase">'+es(plu(fq.fu,2))+'</span></div>';
     (p.sab||[]).forEach(function(sb,i){
@@ -5203,6 +5198,7 @@ function guardarPedido(){
   leerNotas();
   var li=lineasPedido();
   if(!li.length){toast('Cargá al menos un producto','err');return;}
+  if(!controlarFormaVenta())return;
   var items=[];
   productos().forEach(function(p){
     var fq=fracDe(p);
@@ -6987,6 +6983,7 @@ function renderGCfg(){
   h+='<div style="display:flex;gap:8px;align-items:center"><input class="fi" type="number" min="1" max="1000" id="cfgMeta" value="'+((D.cfg&&D.cfg.metaFreezers)||80)+'" style="width:100px;margin:0;text-align:center;font-size:16px;font-weight:700"><button class="btn sec" onclick="guardarMeta()" style="margin:0">Guardar</button></div>';
   h+='</div>';
 
+  h+=entregasEspHTML();
   h+=ajustesHTML();
   h+='<div class="card"><div class="ct">CLIENTE INACTIVO</div>';
   h+='<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Un cliente que pasa esta cantidad de días sin un pedido queda <b>inactivo</b> (gris en el mapa). Sigue siendo cliente, tenga o no freezer: no vuelve a prospecto. Con el próximo pedido vuelve a estar activo.</div>';
@@ -7055,6 +7052,7 @@ function renderGCfg(){
   h+='<div style="font-size:12px;color:var(--muted);margin-bottom:12px">Precios, productos, sabores y las abreviaciones que se usan en el pedido a fabrica. Todo editable.</div>';
   h+='<button class="btn sec" onclick="abrirCatalogo()" style="margin:0">Abrir catalogo</button>';
   h+='</div>';
+  h+=formasVentaHTML();
 
   h+='<div class="card"><div class="ct">RECLASIFICAR CLIENTES</div>';
   h+='<div style="font-size:12px;color:var(--muted);margin-bottom:12px">Pasar contactos de Cliente Activo a prospecto. Filtra por vendedor y elegis si incluis a los que ya compraron. Siempre muestra la lista antes de aplicar.</div>';
@@ -9991,17 +9989,8 @@ function rankingFreezersHTML(){
 // se entregan (y cobran) el miercoles, que es cuando el ciclo cierra.
 // ══════════════════════════════════════════════════════════════════════
 var infTmp=null;
-function finDeCicloHasta(f){
-  // Ultimo dia de entrega <= f
-  var d=new Date((f||today())+'T12:00:00'),obj=diaEntrega();
-  var delta=(d.getDay()-obj+7)%7;d.setDate(d.getDate()-delta);return fechaLocal(d);
-}
+// v10.2: finDeCicloHasta y ciclosRecientes pasaron al módulo de fechas de entrega especiales
 function sumarDias(f,n){var d=new Date(f+'T12:00:00');d.setDate(d.getDate()+n);return fechaLocal(d);}
-function ciclosRecientes(n){
-  var out=[],hasta=finDeCicloHasta(today());
-  for(var i=0;i<n;i++){out.push({desde:sumarDias(hasta,-6),hasta:hasta});hasta=sumarDias(hasta,-7);}
-  return out;
-}
 function fCorta(f){var p=f.split('-');return Number(p[2])+'/'+Number(p[1]);}
 function diaSem(f){return ['dom','lun','mar','mié','jue','vie','sáb'][new Date(f+'T12:00:00').getDay()];}
 function vendedoresActivos(){return D.usrs.filter(function(u){return u.r==='vendedor'&&u.activo!==false;});}
@@ -10065,6 +10054,7 @@ function datosInforme(t){
   var v=t.v,desde=t.desde,hasta=t.hasta;
   var largo=Math.round((new Date(hasta+'T12:00:00')-new Date(desde+'T12:00:00'))/86400000)+1;
   var pDesde=sumarDias(desde,-largo),pHasta=sumarDias(desde,-1);
+  if(t.tipo==='c'){var _pc=cicloDeEntrega(finDeCicloHasta(sumarDias(desde,-1)));pDesde=_pc.desde;pHasta=_pc.hasta;}
   var en=function(f,a,b){f=f||'';return f>=a&&f<=b;};
   var misCli=D.cli.filter(function(c){return c.vend===v;});
   var ids={};misCli.forEach(function(c){ids[c.id]=c;});
@@ -10112,7 +10102,8 @@ function datosInforme(t){
   var topCli=Object.keys(top).map(function(id){return {c:ids[id]||{nm:'?'},t:top[id]};}).sort(function(a,b){return b.t-a.t;}).slice(0,5);
   // Serie de los ultimos 8 ciclos (ventas entregadas)
   var serie=[],h8=finDeCicloHasta(hasta);
-  for(var i=7;i>=0;i--){var hh=sumarDias(h8,-7*i),dd=sumarDias(hh,-6);var b=bloque(dd,hh);serie.push({desde:dd,hasta:hh,ent:b.entT,vis:b.vis.length});}
+  var _cs8=[],_hh=h8;for(var i=0;i<8;i++){var _c=cicloDeEntrega(_hh);_cs8.unshift(_c);_hh=sumarDias(_c.desde,-1);}
+  _cs8.forEach(function(c){var b=bloque(c.desde,c.hasta);serie.push({desde:c.desde,hasta:c.hasta,ent:b.entT,vis:b.vis.length});});
   // Visitas por dia del periodo
   var porDia=[];for(var f=desde;f<=hasta;f=sumarDias(f,1)){(function(ff){var vs=act.vis.filter(function(x){return x.fecha===ff;});porDia.push({f:ff,cli:vs.filter(function(x){return x.tipo==='cliente';}).length,pros:vs.filter(function(x){return x.tipo!=='cliente';}).length});})(f);}
   var semanas=Math.max(1,Math.round(largo/7));
@@ -11190,6 +11181,7 @@ function observarTamanoMapa(mapa,contId){
 // v9.23 — ENVIAR EL PEDIDO POR WHATSAPP
 // ══════════════════════════════════════════════════════════════════════
 function enviarPedidoWA(){
+  if(!controlarFormaVenta())return;
   var el=document.getElementById('pedTxt');
   var txt=el?(el.value||''):textoFabrica();
   if(!txt.trim()){toast('Cargá el pedido primero','err');return;}
@@ -11357,6 +11349,7 @@ function exportarBarrios(){
 // v9.24 — WhatsApp: siempre se puede elegir el chat; si hay uno fijo, boton directo
 // ══════════════════════════════════════════════════════════════════════
 function enviarPedidoWAElegir(){
+  if(!controlarFormaVenta())return;
   var el=document.getElementById('pedTxt');
   var txt=el?(el.value||''):textoFabrica();
   if(!txt.trim()){toast('Cargá el pedido primero','err');return;}
@@ -11584,4 +11577,177 @@ function migrarPreciosDic26(){
   fsSetConfig({productos:lista,preciosDic26:1});
   logEvento('sistema','','','Lista de precios 04/12/2026: '+subieron+' precios actualizados'+(nuevos.length?', nuevos: '+nuevos.join(', '):''),'','');
   toast('Catálogo y precios actualizados a la lista del 04/12/2026'+(nuevos.length?' · '+nuevos.length+' producto'+(nuevos.length>1?'s':'')+' nuevo'+(nuevos.length>1?'s':''):''),'ok');
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.2 — FORMAS DE VENTA
+// Algunos productos solo se venden en un formato (caja surtida armada, caja
+// cerrada, completar la caja, o cantidades fijas por unidad). La regla vive en
+// el producto (campo fv) y se controla al cargar el pedido: no deja guardar ni
+// enviar un pedido que no respeta el formato.
+//   fv.t = 'combo'     caja armada con composición fija (solo cajas enteras)
+//          'caja'      solo caja cerrada
+//          'completar' sabores a elección, el total suelto completa cajas
+//          'unidades'  por unidad, solo las cantidades de fv.permitidos (+ cajas)
+// ═════════════════════════════════════════════════════════════════════
+function fvDe(p){return (p&&p.fv&&p.fv.t)?p.fv:null;}
+function fvTexto(p){var f=fvDe(p);return f?(f.txt||''):'';}
+function cantProducto(p){
+  var cajas=0,sueltos=0,porSab=[];
+  (p.sab||[]).forEach(function(sb,i){
+    var k=p.id+'|'+i,q=Number(pedActual.items[k]||0),f=Number((pedActual.frac&&pedActual.frac[k])||0);
+    cajas+=q;sueltos+=f;porSab.push({s:sb.s,q:q,f:f});
+  });
+  return {cajas:cajas,sueltos:sueltos,porSab:porSab};
+}
+function erroresFormaVenta(){
+  var err=[];
+  productos().forEach(function(p){
+    var f=fvDe(p);if(!f)return;
+    var c=cantProducto(p);if(!c.cajas&&!c.sueltos)return;
+    var fq=fracDe(p),nm=p.n;
+    if(f.t==='combo'||f.t==='caja'){
+      if(c.sueltos)err.push(nm+': se vende solo por caja '+(f.t==='combo'?'surtida armada':'cerrada')+'. Pasá los sueltos a cajas.');
+    }else if(f.t==='completar'&&fq){
+      var r=c.sueltos%fq.fr;
+      if(r)err.push(nm+': los sueltos suman '+c.sueltos+' '+plu(fq.fu,c.sueltos)+'. Faltan '+(fq.fr-r)+' para completar la caja de '+fq.fr+'.');
+    }else if(f.t==='unidades'){
+      var ok=(f.permitidos||[]).concat([0]);
+      c.porSab.forEach(function(x){
+        if(ok.indexOf(x.f)<0)err.push(nm+': por unidad se venden '+(f.permitidos||[]).join(' o ')+' (o la caja de '+(fq?fq.fr:'')+'). Lleva '+x.f+'.');
+      });
+    }
+  });
+  return err;
+}
+function erroresFormaVentaHTML(){
+  var e=erroresFormaVenta();if(!e.length)return '';
+  return '<div style="text-align:left;margin:0 0 8px;padding:8px 10px;border-radius:8px;border:1px solid var(--red);background:rgba(248,113,113,.08);font-size:11.5px;color:var(--red)"><b>Formato de venta no permitido</b><br>'+e.map(es).join('<br>')+'</div>';
+}
+function controlarFormaVenta(){
+  var e=erroresFormaVenta();
+  if(e.length){toast(e[0],'err');var el=document.getElementById('pedTotal');if(el)el.scrollIntoView({block:'center'});return false;}
+  return true;
+}
+function productoVisibleEnPedido(p){
+  if(p.baja)return false;
+  if(!p.oculto)return true;
+  return (p.sab||[]).some(function(sb,i){var k=p.id+'|'+i;return pedActual.items[k]||(pedActual.frac&&pedActual.frac[k]);});
+}
+function formasVentaHTML(){
+  var ps=productos().filter(function(p){return fvDe(p)&&!p.baja;});
+  if(!ps.length)return '';
+  var h='<div class="card"><div class="ct">FORMAS DE VENTA</div><div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Estos productos solo se venden así. El pedido no se puede guardar ni enviar en otro formato.</div>';
+  ps.forEach(function(p){h+='<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px"><b>'+es(p.n)+'</b><br><span style="color:var(--muted)">'+es(fvTexto(p))+'</span></div>';});
+  var oc=productos().filter(function(p){return p.oculto&&!p.baja;});
+  if(oc.length)h+='<div style="font-size:11px;color:var(--muted);margin-top:8px">No se venden sueltos (quedan para los pedidos viejos): '+oc.map(function(p){return es(p.n);}).join(', ')+'.</div>';
+  return h+'</div>';
+}
+// Lo aplica una vez el admin sobre el catálogo guardado.
+function migrarFormasVenta(){
+  if(!D.user||D.user.r!=='admin'||!CFG_CARGADA)return;
+  if((Number(D.cfg.formasVentaV)||0)>=1)return;
+  var ps=D.cfg.productos;
+  if(!ps||!ps.length){D.cfg.formasVentaV=1;fsSetConfig({formasVentaV:1});return;}
+  var def={};PRODUCTOS_DEF.forEach(function(p){def[p.id]=p;});
+  var ids=['i12','i17','p14','p20','p23','p01','p02','p04','p05','p07','p11','p12'];
+  ps=ps.map(function(p){
+    if(ids.indexOf(p.id)<0||!def[p.id])return p;
+    var d=def[p.id],n=JSON.parse(JSON.stringify(p));
+    ['fv','fr','fu','oculto'].forEach(function(k){if(d[k]!==undefined)n[k]=d[k];else delete n[k];});
+    if(p.id==='i17')n.sab=JSON.parse(JSON.stringify(d.sab));
+    return n;
+  });
+  var tiene={};ps.forEach(function(p){tiene[p.id]=1;});
+  var nuevos=PRODUCTOS_DEF.filter(function(p){return /^c0/.test(p.id)&&!tiene[p.id];}).map(function(p){return JSON.parse(JSON.stringify(p));});
+  // los surtidos van al principio de Postres
+  var iPost=ps.findIndex(function(p){return p.linea==='Postres';});
+  if(iPost<0)iPost=ps.length;
+  ps=ps.slice(0,iPost).concat(nuevos,ps.slice(iPost));
+  D.cfg.productos=ps;D.cfg.formasVentaV=1;
+  fsSetConfig({productos:ps,formasVentaV:1});
+  logEvento('sistema','','','Formas de venta: '+nuevos.length+' cajas surtidas nuevas y reglas en bomboncitos, gelato, frambuesas, arándanos y alfajor Seichoc','','');
+  toast('Formas de venta aplicadas al catálogo','ok');
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.2 — FECHA DE ENTREGA ESPECIAL (feriados, cambios de fábrica)
+// El admin puede mover la entrega de un ciclo a otro día. Con eso se mueven el
+// cierre de ese ciclo y la apertura del siguiente, y los informes los toman así.
+// cfg.entregasEsp = { 'fecha normal': 'fecha real' }, hasta 6 días antes o después.
+// ═════════════════════════════════════════════════════════════════════
+function entregasEsp(){return (D.cfg&&D.cfg.entregasEsp)||{};}
+function _entregaNormalDesde(f){
+  var d=new Date(f+'T12:00:00');
+  d.setDate(d.getDate()+((diaEntrega()-d.getDay()+7)%7));
+  return fechaLocal(d);
+}
+function entregaReal(n){return entregasEsp()[n]||n;}
+// Próximo día de entrega real a partir de una fecha (si es ese día, es ese día)
+function proximaEntrega(desde){
+  var f=desde||today(),n=_entregaNormalDesde(f);
+  var cs=[sumarDias(n,-7),n,sumarDias(n,7),sumarDias(n,14)].map(entregaReal).filter(function(r){return r>=f;}).sort();
+  return cs[0];
+}
+// Última entrega real <= f
+function finDeCicloHasta(f){
+  f=f||today();var n=_entregaNormalDesde(f);
+  var cs=[sumarDias(n,-14),sumarDias(n,-7),n,sumarDias(n,7)].map(entregaReal).filter(function(r){return r<=f;}).sort();
+  return cs[cs.length-1];
+}
+// Ciclo que cierra en esa entrega real: arranca el día después de la entrega anterior
+function cicloDeEntrega(real){
+  var prev=finDeCicloHasta(sumarDias(real,-1));
+  return {desde:sumarDias(prev,1),hasta:real};
+}
+function cicloActual(){return cicloDeEntrega(proximaEntrega());}
+function ciclosRecientes(n){
+  var out=[],hasta=finDeCicloHasta(today());
+  for(var i=0;i<n;i++){var c=cicloDeEntrega(hasta);out.push(c);hasta=sumarDias(c.desde,-1);}
+  return out;
+}
+function entregasEspHTML(){
+  if(!D.user||D.user.r!=='admin')return '';
+  var h='<div class="card"><div class="ct">FECHA DE ENTREGA DE CADA CICLO</div>';
+  h+='<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Si una semana la entrega cambia de día (feriado, fábrica), cambiala acá. Se mueven el cierre de ese ciclo, la apertura del siguiente, los pedidos pendientes y los informes.</div>';
+  var n=_entregaNormalDesde(sumarDias(today(),-7));
+  for(var i=0;i<8;i++){
+    var r=entregaReal(n),esp=r!==n,cic=cicloDeEntrega(r),pas=r<today();
+    h+='<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px'+(pas?';opacity:.55':'')+'">';
+    h+='<div style="flex:1;min-width:0"><b style="text-transform:capitalize">'+diaSem(r)+' '+fCorta(r)+'</b>'+(esp?' <span style="font-size:10px;color:var(--yellow,#fbbf24);border:1px solid currentColor;border-radius:8px;padding:0 6px">cambiada · era '+diaSem(n)+' '+fCorta(n)+'</span>':'');
+    h+='<div style="font-size:10.5px;color:var(--muted)">Ciclo '+diaSem(cic.desde)+' '+fCorta(cic.desde)+' → '+diaSem(cic.hasta)+' '+fCorta(cic.hasta)+'</div></div>';
+    if(!pas)h+='<button class="lx" style="color:var(--cyan)" onclick="abrirCambioEntrega(\''+n+'\')">Cambiar</button>';
+    h+='</div>';
+    n=sumarDias(n,7);
+  }
+  return h+'</div>';
+}
+function abrirCambioEntrega(n){
+  if(!D.user||D.user.r!=='admin')return;
+  var r=entregaReal(n);
+  var h='<div style="font-size:12.5px;margin-bottom:10px">Entrega normal: <b>'+diaSem(n)+' '+fmt(n)+'</b>.<br>Elegí el día real (hasta 6 días antes o después).</div>';
+  h+='<input class="fi" type="date" id="entEspF" value="'+r+'" min="'+sumarDias(n,-6)+'" max="'+sumarDias(n,6)+'">';
+  var pend=D.ped.filter(function(p){return estadoPedido(p)==='tomado'&&p.entrega===r;}).length;
+  if(pend)h+='<div style="font-size:11.5px;color:var(--muted);margin:6px 0 10px">Hay '+pend+' pedido'+(pend>1?'s':'')+' pendiente'+(pend>1?'s':'')+' para esa entrega: se mueven a la fecha nueva.</div>';
+  h+='<button class="btn" onclick="guardarCambioEntrega(\''+n+'\')">Guardar</button>';
+  if(r!==n)h+='<button class="btn sec" onclick="guardarCambioEntrega(\''+n+'\',true)">Volver al día normal</button>';
+  oMod('Cambiar fecha de entrega',h);
+}
+function guardarCambioEntrega(n,normal){
+  if(!D.user||D.user.r!=='admin')return;
+  var vieja=entregaReal(n);
+  var f=normal?n:((document.getElementById('entEspF')||{}).value||'');
+  if(!f){toast('Elegí una fecha','err');return;}
+  if(f<sumarDias(n,-6)||f>sumarDias(n,6)){toast('Tiene que ser hasta 6 días antes o después del '+fCorta(n),'err');return;}
+  if(f<today()&&f!==vieja){toast('No se puede poner una entrega en el pasado','err');return;}
+  var esp=JSON.parse(JSON.stringify(entregasEsp()));
+  if(f===n)delete esp[n];else esp[n]=f;
+  D.cfg.entregasEsp=esp;fsSetConfig({entregasEsp:esp});
+  var mov=0;
+  if(f!==vieja)D.ped.forEach(function(p){
+    if(estadoPedido(p)==='tomado'&&p.entrega===vieja){moverEntregaPedido(p,f);p._modBy=D.user.n;p._modAt=new Date().toISOString();fsSetPedido(p);mov++;}
+  });
+  logEvento('sistema','','','Entrega del ciclo del '+fCorta(n)+': '+(f===n?'vuelve al día normal':'pasa al '+diaSem(f)+' '+fCorta(f))+(mov?' ('+mov+' pedidos movidos)':''),vieja,f);
+  cMod();toast('Entrega del '+diaSem(f)+' '+fCorta(f)+' guardada'+(mov?' · '+mov+' pedido'+(mov>1?'s':'')+' movido'+(mov>1?'s':''):''),'ok');
+  try{renderGCfg();}catch(e){}
 }
