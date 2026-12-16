@@ -1,3 +1,19 @@
+# CRM-Jorge — Versión 10.5 · Catálogo de tu planilla
+
+**Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.5 - 16/12/2026**.
+**Entrá una vez como JL**: el catálogo se reemplaza por el de tu planilla y aparece un aviso.
+
+- Productos, sabores, abreviaciones, precios y cajas exactamente como en la planilla del 16/12.
+- Cada recuadro de la planilla es una familia: en el pedido sus productos van juntos en un mismo recuadro.
+- La regla de venta de cada renglón se controla al cargar el pedido (caja cerrada, cajas surtidas,
+  frambuesas y arándanos por 4, 6 o caja de 12).
+- Los productos que agregaste a mano en Config se conservan.
+- Los pedidos viejos se siguen abriendo: se reconocen por la abreviación. Si un renglón ya no existe
+  en el catálogo (por ejemplo un balde de 3 Lt de un solo gusto), avisa al editar.
+- Pendiente: los sabores de las latas.
+
+---
+
 # CRM-Jorge — Versión 10.4 · Vuelven las abreviaciones de siempre
 
 **Cambió `app.js` (y `sw.js`).** En el login tiene que decir **10.4 - 15/12/2026**.

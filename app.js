@@ -4,7 +4,7 @@
 
 // Version de la app: actualizar en CADA entrega para poder verificar
 // que version tiene cargada cada dispositivo (login y Config > Debug)
-var VERSION='10.4 - 15/12/2026';
+var VERSION='10.5 - 16/12/2026';
 
 var ET=['Nuevo Prospecto','Contactado','Propuesta Enviada','Sin Respuesta','Negociacion','Cliente Activo'];
 var SA=['No Le Interesa','Perdido'];
@@ -26,57 +26,90 @@ var ARG_CIU={
 var ARG_BARRIOS=['Alberdi','Alta Cordoba','Altamira','Altos de la Quintas','Argüello','Barra de Argüello','Bella Vista','Bimaco','Bo.13 de Diciembre','Bo.Ameghino','Bo.Calasanz Norte','Bo.Calasanz Sur','Bo.Centro','Bo.Cerro Chico','Bo.Cofico','Bo.Colinas de Velez Sarsfield','Bo.Don Bosco','Bo.General Paz','Bo.Jardin Espinosa','Bo.Jardin Hipico','Bo.Los Granados','Bo.Maipu','Bo.Muller','Bo.Naciones Unidas','Bo.Nueva Córdoba','Bo.Observatorio','Bo.Primero de Mayo','Bo.Residencial America','Bo.San Ignacio','Bo.San Lorenzo','Bo.San Vicente','Bo.Urca','Bo.Vallescondido','Bo.Velez Sarsfield','Bo.Villa Azalais','Bo.Villa Cornu','Bo.Villa del Parque','Bo.Villa Eucaristica','Bo.Villa Paez','Bo.Villa Progreso','Bo.Villa San Martin','Bo.Yapeyú','Casas Brujas','Centro','Cerro de las Rosas','Ciudad de los Cuartetos','Cofico','Colinas de Villa Allende','Country El Bosque','Country Los Cedros','Country Los Manantiales','Country Villa Allende','Estacion Juarez Celman','Ferreyra','General Bustos','General Fotheringham','General Paz','Guiñazú','Ituzaingo','Jardin','Jose Ignacio Diaz','Juniors','La Calera','La Floresta','Las Palmas','Lomas del Chateau','Los Bulevares','Los Cedros','Los Chasquis','Los Paraísos','Las Rosas','Manantiales','Marqués de Sobremonte','Mendiolaza','Miguel Cerro','Monte Cristo','Muller','Nicolas Avellaneda','Nuevo Cordoba','Palermo','Parque Capital','Parque Costanero','Parque Liceo','Parque San Martin','Parque Velez Sarsfield','Paso de los Andes','Patria Grande','Patricios','Pinar de Atenas','Pueyrredon','Quebrada Las Rosas','Quintas del Este','Quintas del Norte','Quintas del Sur','Ricardo Rojas','Rivadavia','Sagrada Familia','San Ignacio','San Juan Bautista','San Martin','San Roque','Santa Isabel','Santa Rita','Villa Acacias','Villa Allende','Villa Belgrano','Villa Bustos','Villa Cabrera','Villa Centenario','Villa Cornú','Villa del Prado','Villa Dolores','Villa Eucaristica','Villa Flores','Villa Fortabat','Villa Italia','Villa La Florida','Villa Libertad','Villa Maipú','Villa Martelli','Villa Páez','Villa Parque','Villa Poeta Lugones','Villa Progreso','Villa Rivera Indarte','Villa Rivadavia','Villa Sarmiento','Villa Sol','Villa Urquiza','Villa Warcalde','Yapeyú','Arguello','Colinas de Villa Allende'];
 
 var CFG={msgPedido:'Hola {nombre}! Te escribo de parte de Sei Tu Helados. Nos podés pasar el pedido de {negocio}? Gracias!',barrios:['Nueva Cordoba','Cofico','Alta Cordoba','Alberdi','General Paz','Cerro de las Rosas','Urca','Villa Belgrano','Centro','Otro'],tipos:['Kiosco/Drugs/Almacén','Autoservicio','Supermercado','Minimercado','Mayorista','Bar/Resto','Parrilla','Cafeteria','Heladeria','Panaderia','Confiteria','Rotiseria','Estacion de servicio','Club/Escuela','Salón/Catering','Camping','Hotel','Hostel','Complejo turistico','Balneario','Distribuidor','Farmacia','Otro'],marcas:['Frare','Bambi','Ugarte','Propio','Otro'],razones:['Sin plata','Freezer lleno','Freezer roto','Sin tiempo','Sin interes','Precio','Otro'],fuentes:['Redes Sociales','WhatsApp','Referido','Prospeccion directa','Franquicia'],tiposProducto:['Helados','Panificacion','Fiambres y quesos','Bebidas','Congelados','Almacen','Golosinas','Lacteos','Otros'],msgs:Object.assign({},MD)};
+// v10.5: catálogo armado desde la planilla que editó Jorge (16/12/2026). fam = recuadro/familia.
 var PRODUCTOS_DEF=[
-  // ── IMPULSIVOS · lista 04/12/2026 (precio por caja) · pvs = venta sugerida por unidad
-  {id:'i01',n:'Palito de Agua',u:'caja x36',p:21734,pvs:1200,linea:'Impulsivos',sab:[{s:'Frutilla',a:'paf',ant:['paf','palito de agua frutilla']},{s:'Uva',a:'pau',ant:['pau','palito de agua uva']},{s:'Limón',a:'pa limon',ant:['pa limon','Limon','palito de agua limon']}]},
-  {id:'i02',n:'Palito Piccole / Seitu Fan',u:'caja x24',p:16534,pvs:1400,linea:'Impulsivos',sab:[{s:'Piccole Frutilla',a:'piccole fru',ant:['piccole fru','Frutilla','palito piccole frutilla']},{s:'Piccole Ananá',a:'piccole anana',ant:['piccole anana','Anana','palito piccole anana']},{s:'Piccole Naranja',a:'piccole nar',ant:['piccole nar','Naranja','palito piccole naranja']},{s:'Seitu Fan Naranja (jugo de fruta)',a:'',ant:['palito seitu fan naranja']}]},
-  {id:'i03',n:'Palito Fruti Frozen',u:'caja x24',p:23621,pvs:2000,linea:'Impulsivos',sab:[{s:'Frutilla al agua con pulpa',a:'pal frutifrocen',ant:['pal frutifrocen','Frutilla','palito fruti frozen frutilla']}]},
-  {id:'i04',n:'Palito Crema Giovi',u:'caja x24',p:19313,pvs:1500,linea:'Impulsivos',sab:[{s:'Frutilla',a:'pal crema fru',ant:['pal crema fru','palito crema giovi frutilla']},{s:'Chocolate',a:'pal crema choco',ant:['pal crema choco','palito crema giovi chocolate']},{s:'Americana',a:'pal crema super',ant:['pal crema super','Super Crema','palito crema giovi americana']}]},
-  {id:'i05',n:'Palito Granizado',u:'caja x24',p:22055,pvs:1800,linea:'Impulsivos',sab:[{s:'Americana con granizado',a:'pal granizado',ant:['pal granizado','Americana','palito granizado']}]},
-  {id:'i06',n:'Palito Funcional Cormillot (light)',u:'caja x24',p:37213,pvs:3000,linea:'Impulsivos',sab:[{s:'Vainilla y Frutilla',a:'pal light',ant:['pal light','','palito funcional cormillot vainilla y frutilla']}]},
-  {id:'i07',n:'Palito Bombón',u:'caja x24',p:28749,pvs:2100,linea:'Impulsivos',sab:[{s:'Americana bañada en chocolate',a:'pal bmb',ant:['pal bmb','','palito bombon']}]},
-  {id:'i08',n:'Palito Bombón Crocante',u:'caja x24',p:30386,pvs:2200,linea:'Impulsivos',sab:[{s:'Americana, baño de chocolate y maní',a:'pal bmb croc',ant:['pal bmb croc','','palito bombon crocante']}]},
-  {id:'i09',n:'Copa Helada x 220 cc',u:'caja x12',p:27654,pvs:4000,linea:'Impulsivos',sab:[{s:'Cookies (americana, salsa de DDL y cookies)',a:'copa 220 cookie',ant:['copa 220 cookie','Cookie','copa 220 cookies']},{s:'Seibom Americana y Frutilla',a:'copa 220 fru',ant:['copa 220 fru','Frutilla','copa 220 seibom americana y frutilla']},{s:'Seibom Chocolate y Dulce de Leche',a:'',ant:['copa 220 seibom chocolate y ddl']}]},
-  {id:'i10',n:'Copita x 110 cc',u:'caja x24',p:28915,pvs:2200,linea:'Impulsivos',sab:[{s:'',a:'copita 110',ant:['copita 110','copita 110']}]},
-  {id:'i11',n:'Cono Tu',u:'caja x14',p:30836,pvs:4300,linea:'Impulsivos',sab:[{s:'Dulce de Leche',a:'cono tu ddl',ant:['cono tu ddl','cono tu dulce de leche']},{s:'Americana',a:'cono tu amer',ant:['cono tu amer','cono tu americana']}]},
-  {id:'i12',n:'Pack Bomboncitos Seibom 180 g',u:'caja x8',p:53762,pvs:10500,fr:8,fu:'pack',fv:{t:'completar',txt:'Caja x8 surtida a disponibilidad: los packs sueltos de cualquier sabor tienen que completar la caja de 8.'},linea:'Impulsivos',sab:[{s:'Americana',a:'bombocito amer',ant:['bombocito amer','bomboncitos americana']},{s:'Pistacho',a:'bombocito pistacho',ant:['bombocito pistacho','bomboncitos pistacho']},{s:'Menta',a:'bombocito menta',ant:['bombocito menta','bomboncitos menta']},{s:'Dulce de Leche',a:'bombocito ddl',ant:['bombocito ddl','bomboncitos dulce de leche']},{s:'Seichoc',a:'',ant:['bomboncitos seichoc']}]},
-  {id:'i13',n:'Palito Carita Giovi',u:'caja x20',p:22006,pvs:2000,linea:'Impulsivos',sab:[{s:'Frutilla y Americana',a:'carita frut',ant:['carita frut','Frutilla','carita frutilla y americana']},{s:'Chocolate y Vainilla',a:'',ant:['carita chocolate y vainilla']},{s:'Americana y Crema del Cielo',a:'carita cielo',ant:['carita cielo','Crema del Cielo','carita americana y crema del cielo']}]},
-  {id:'i14',n:'Palito Seibom',u:'caja x16',p:30388,pvs:3500,linea:'Impulsivos',sab:[{s:'Almendras',a:'pal seibom almendras',ant:['pal seibom almendras','palito seibom almendras']},{s:'Cookies',a:'pal seibom cookie',ant:['pal seibom cookie','Cookie','palito seibom cookies']},{s:'Blanco',a:'pal seibom blanco',ant:['pal seibom blanco','palito seibom blanco']}]},
-  {id:'i15',n:'Palito Seibom Dubai',u:'caja x14',p:47042,pvs:5500,linea:'Impulsivos',sab:[{s:'Pistacho y Chocolate',a:'pal seibom pistacho',ant:['pal seibom pistacho','','palito seibom dubai pistacho']}]},
-  {id:'i16',n:'Palito Friski / Extra Ácido',u:'caja x24',p:21249,pvs:1700,linea:'Impulsivos',sab:[{s:'Friski Americana y Frutilla al agua',a:'',ant:['palito friski']},{s:'Extra Ácido Blueberry y Tutti Frutti',a:'pal acid',ant:['pal acid','','palito extra acido']}]},
-  {id:'i17',n:'Alfajor Helado Seichoc',u:'caja x8',p:17283,pvs:4300,fv:{t:'caja',txt:'Caja x8 cerrada.'},linea:'Impulsivos',sab:[{s:'Chocolate y maní',a:'',ant:['alfajor seichoc unidad','caja alfajor helado seichoc x8']}]},
-  {id:'p20',n:'Pote Fruti Frozen Frambuesas Bañadas',u:'caja x12',p:76429,pvs:12000,fr:12,fu:'unidad',fv:{t:'unidades',permitidos:[4,6],txt:'Por unidad: 4 o 6 (o la caja de 12). Intentar caja x12 surtida: 6 frambuesas y 6 arándanos.'},linea:'Impulsivos',sab:[{s:'Frambuesas en dos chocolates 150 g',a:'frambuesa',ant:['frambuesa','','pote frambuesas banadas']}]},
-  {id:'p23',n:'Pote Fruti Frozen Arándanos Bañados',u:'caja x12',p:76430,pvs:12000,fr:12,fu:'unidad',fv:{t:'unidades',permitidos:[4,6],txt:'Por unidad: 4 o 6 (o la caja de 12). Intentar caja x12 surtida: 6 arándanos y 6 frambuesas.'},linea:'Impulsivos',sab:[{s:'Arándanos en chocolate 160 g',a:'arandano',ant:['arandano','','pote arandanos banados']}]},
-  // ── POSTRES Y BOMBONES (precio por caja; se vende suelto por pack o unidad)
-  // ── CAJAS SURTIDAS (v10.2): única forma de venta de tortas, escoceses, alfajores, almendrado y tricolor
-  {id:'c01',n:'Caja Torta Helada Surtida',u:'caja x6',p:67957,linea:'Postres',fv:{t:'combo',txt:'Caja x6 armada: 2 Cookies, 2 Bombón y 2 Isabella. No se vende en otro formato.'},sab:[{s:'2 Cookies, 2 Bombón y 2 Isabella',a:'',ant:['caja torta surtida (2 cookies, 2 bombon, 2 isabella)']}]},
-  {id:'c02',n:'Caja Bombón Escocés Surtido',u:'caja x6',p:69881,linea:'Postres',fv:{t:'combo',txt:'Caja x6 packs armada: 3 negro (clásico), 2 nevado y 1 pistacho. No se vende en otro formato.'},sab:[{s:'3 Negro (clásico), 2 Nevado y 1 Pistacho',a:'',ant:['caja escoces surtido (3 negro, 2 nevado, 1 pistacho)']}]},
-  {id:'c03',n:'Caja Alfajor Helado Surtido',u:'caja x6',p:69881,linea:'Postres',fv:{t:'combo',txt:'Caja x6 packs armada: 3 Clásico y 3 Blanco. No se vende en otro formato.'},sab:[{s:'3 Clásico y 3 Blanco',a:'',ant:['caja alfajor surtido (3 clasico, 3 blanco)']}]},
-  {id:'c04',n:'Caja Almendrado y Tricolor Surtido',u:'caja x6',p:55834,linea:'Postres',fv:{t:'combo',txt:'Caja x6 packs armada: 3 Almendrado y 3 Tricolor. No se vende en otro formato.'},sab:[{s:'3 Almendrado y 3 Tricolor',a:'',ant:['caja almendrado y tricolor surtido (3 y 3)']}]},
-  {id:'p01',oculto:true,n:'Pack Almendrado x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'almendrado',ant:['almendrado','pack almendrado x8']}]},
-  {id:'p02',oculto:true,n:'Pack Tricolor x8',u:'caja x6',p:55834,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'tricolor',ant:['tricolor','pack tricolor x8']}]},
-  {id:'p03',n:'Pack Bombón Suizo x8',u:'caja x6',p:62844,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'suizo',ant:['suizo','pack bombon suizo x8']}]},
-  {id:'p04',oculto:true,n:'Pack Bombón Escocés Clásico y Nevado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'escoces cla y nev',ant:['escoces cla y nev','pack escoces clasico y nevado x8']}]},
-  {id:'p05',oculto:true,n:'Pack Bombón Escocés Pistacho x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'',a:'escoces pistacho',ant:['escoces pistacho','pack escoces pistacho x8']}]},
-  {id:'p06',n:'Mini Torta Helada Cookies x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Americana, DDL y cookies',a:'mini torta cookies',ant:['mini torta cookies','','pack mini torta cookies x8']}]},
-  {id:'p07',oculto:true,n:'Pack Alfajor Helado x8',u:'caja x6',p:69881,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Clásico (baño chocolate, relleno DDL)',a:'alfajor clasico',ant:['alfajor clasico','Clasico','pack alfajor helado clasico x8']},{s:'Blanco (baño chocolate blanco, relleno DDL)',a:'alfajor blanco',ant:['alfajor blanco','Blanco','pack alfajor helado blanco x8']}]},
-  {id:'p08',n:'Pack Alfajor Seichoc x8',u:'caja x6',p:85401,fr:6,fu:'pack x8',linea:'Postres',sab:[{s:'Chocolate y maní',a:'alfajor seichoc',ant:['alfajor seichoc','','pack alfajor seichoc x8']}]},
-  {id:'p10',n:'Pack Tricolor Funcional Diet Fun (Cormillot)',u:'caja x6',p:86951,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'',a:'tricolor diet',ant:['tricolor diet','pack tricolor funcional diet fun']}]},
-  {id:'p11',oculto:true,n:'Torta Helada Isabella / Cookies',u:'caja x8',p:67957,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Isabella Frutilla y Dulce de Leche',a:'torta isabella fru',ant:['torta isabella fru','Frutilla y Vainilla','torta isabella frutilla y ddl']},{s:'Cookies',a:'torta cookies',ant:['torta cookies','torta helada cookies']}]},
-  {id:'p12',oculto:true,n:'Torta Helada Bombón / Lemon Pie',u:'caja x6',p:67957,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Bombón',a:'torta bombon',ant:['torta bombon','Bombon','torta helada bombon']},{s:'Lemon Pie',a:'torta lemon pie',ant:['torta lemon pie','torta helada lemon pie']}]},
-  {id:'p13',n:'Pote 0,750 Lts Sin Gluten (clásicos)',u:'caja x6',p:53158,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Dulce de Leche y Chocolate',a:'pote choco ddl',ant:['pote choco ddl','Choc y DDL','pote sin gluten ddl y chocolate']},{s:'Frutilla y Americana',a:'pote fru amer',ant:['pote fru amer','pote sin gluten frutilla y americana']},{s:'Limón',a:'pote limon',ant:['pote limon','Limon','pote sin gluten limon']}]},
-  {id:'p14',n:'Pote Gelato Premium 0,750 Lts',u:'caja x8',p:53156,fr:8,fu:'unidad',fv:{t:'completar',txt:'Caja x8 surtida a disponibilidad: los potes sueltos de cualquier sabor tienen que completar la caja de 8.'},linea:'Postres',sab:[{s:'Seichoc',a:'',ant:['pote gelato seichoc']},{s:'Super Chocolate',a:'premium choco',ant:['premium choco','pote gelato super chocolate']},{s:'Dulce de Leche Granizado',a:'premium ddl',ant:['premium ddl','DDL Granizado','pote gelato ddl granizado']},{s:'Frutilla a la Crema',a:'premium fru',ant:['premium fru','pote gelato frutilla a la crema']},{s:'Crema Cookies',a:'premium cookies',ant:['premium cookies','Crema Cookies con DDL','pote gelato crema cookies']}]},
-  {id:'p15',n:'Pote Dubai 360 cc',u:'caja x8',p:59771,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Pistacho y Chocolate',a:'pote dubai',ant:['pote dubai','pote dubai pistacho y chocolate']}]},
-  {id:'p16',n:'Pote 0,750 Lts Vegano',u:'caja x8',p:53173,fr:8,fu:'unidad',linea:'Postres',sab:[{s:'Chocolate con almendras y Vainilla',a:'pote vegano',ant:['pote vegano','Choc con Almendras y Vainilla','pote vegano chocolate almendras y vainilla']}]},
-  {id:'p17',n:'Pote Funcional Cormillot 360 cc',u:'caja x6',p:64552,fr:6,fu:'unidad',linea:'Postres',sab:[{s:'Vainilla y Chocolate',a:'cormillot choco',ant:['cormillot choco','Chocolate y Vainilla','pote funcional cormillot vainilla y chocolate']}]},
-  {id:'p21',n:'Balde Gelato 2 Lt',u:'caja x9',p:113940,fr:9,fu:'balde',linea:'Postres',sab:[{s:'Pistacho, Flan y Cookies',a:'',ant:['balde 2 lt pistacho flan y cookies']},{s:'Flan, Granizado y Dulce de Leche',a:'',ant:['balde 2 lt flan granizado y ddl']}]},
-  {id:'p18',n:'Balde 3 Lt',u:'unidad',p:12659,linea:'Postres',sab:[{s:'Banana, Flan y Granizado',a:'',ant:['balde 3 lt banana flan granizado']},{s:'Chocolate, Frutilla y DDL',a:'',ant:['balde 3 lt chocolate frutilla ddl']},{s:'Americana, DDL y Frutilla',a:'',ant:['balde 3 lt americana ddl frutilla']},{s:'Tiramisú, DDL y Tramontana',a:'',ant:['balde 3 lt tiramisu ddl tramontana']},{s:'Americana, DDL, Chocolate y Frutilla',a:'',ant:['balde 3 lt americana ddl chocolate frutilla']},{s:'Chocolate, DDL, Flan y Granizado',a:'',ant:['balde 3 lt chocolate ddl flan granizado']}]},
-  {id:'p19',n:'Balde 5 Lt',u:'unidad',p:17799,linea:'Postres',sab:[{s:'Banana, Flan y Granizado',a:'',ant:['balde 5 lt banana flan granizado']},{s:'Chocolate, Frutilla y DDL',a:'',ant:['balde 5 lt chocolate frutilla ddl']},{s:'Americana, DDL y Frutilla',a:'',ant:['balde 5 lt americana ddl frutilla']},{s:'Tiramisú, DDL y Tramontana',a:'',ant:['balde 5 lt tiramisu ddl tramontana']},{s:'Americana, DDL, Chocolate y Frutilla',a:'',ant:['balde 5 lt americana ddl chocolate frutilla']},{s:'Chocolate, DDL, Flan y Granizado',a:'',ant:['balde 5 lt chocolate ddl flan granizado']}]},
-  // ── HELADO A GRANEL (precio por lata)
-  {id:'l01',n:'Lata Común',u:'lata',p:44768,linea:'Granel',sab:[{s:'Chocolate',a:'lata comun choco'},{s:'Dulce de Leche',a:'lata comun ddl'},{s:'Frutilla',a:'lata comun fru'},{s:'Americana',a:'lata comun amer'},{s:'Vainilla',a:'lata comun vain'}]},
-  {id:'l02',n:'Lata Especial',u:'lata',p:50937,linea:'Granel',sab:[{s:'Granizado',a:'lata esp granizado'},{s:'Tramontana',a:'lata esp tramontana'},{s:'Flan',a:'lata esp flan'}]},
-  {id:'l03',n:'Lata Super Especial',u:'lata',p:56644,linea:'Granel',sab:[{s:'Pistacho',a:'lata super pistacho'},{s:'Crema Cookies',a:'lata super cookies'},{s:'Tiramisu',a:'lata super tiramisu'}]},
-  {id:'l04',n:'Lata Licencias',u:'lata',p:59477,linea:'Granel',sab:[{s:'Licencia 1',a:'lata lic 1'},{s:'Licencia 2',a:'lata lic 2'}]}
+  {"id": "ki01", "n": "P de Agua", "u": "caja x36", "p": 21734, "linea": "Impulsivos", "fam": 1, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla", "a": "paf"}]},
+  {"id": "ki02", "n": "P de Agua", "u": "caja x36", "p": 21734, "linea": "Impulsivos", "fam": 1, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Uva", "a": "pau"}]},
+  {"id": "ki03", "n": "P de Agua", "u": "caja x36", "p": 21734, "linea": "Impulsivos", "fam": 1, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Limon", "a": "pal"}]},
+  {"id": "ki04", "n": "P Picolle / Seitufan", "u": "caja x24", "p": 16534, "linea": "Impulsivos", "fam": 2, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Naranja, Anana y Frutilla", "a": "Pal piccole"}]},
+  {"id": "ki05", "n": "Frutifrozen", "u": "caja x24", "p": 23621, "linea": "Impulsivos", "fam": 3, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla", "a": "pal frutifrozen"}]},
+  {"id": "ki06", "n": "Palito Crema", "u": "caja x24", "p": 19313, "linea": "Impulsivos", "fam": 4, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Chocolate", "a": "pal crem choco"}]},
+  {"id": "ki07", "n": "Palito Crema", "u": "caja x24", "p": 19313, "linea": "Impulsivos", "fam": 4, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Super Crema", "a": "pal crem super"}]},
+  {"id": "ki08", "n": "Palito Crema", "u": "caja x24", "p": 19313, "linea": "Impulsivos", "fam": 4, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla", "a": "pal crem fru"}]},
+  {"id": "ki09", "n": "P Granizado", "u": "caja x24", "p": 22055, "linea": "Impulsivos", "fam": 5, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Americana", "a": "pal granizado"}]},
+  {"id": "ki10", "n": "P Light Funcion", "u": "caja x24", "p": 37213, "linea": "Impulsivos", "fam": 6, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "pal light"}]},
+  {"id": "ki11", "n": "P Bombon", "u": "caja x24", "p": 28749, "linea": "Impulsivos", "fam": 7, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "pal bmb"}]},
+  {"id": "ki12", "n": "P Bombon Croc", "u": "caja x24", "p": 30386, "linea": "Impulsivos", "fam": 7, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "pal bmb croc"}]},
+  {"id": "ki13", "n": "Copa x 220", "u": "caja x12", "p": 27654, "linea": "Impulsivos", "fam": 8, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla y Americana", "a": "copa 220 fru"}]},
+  {"id": "ki14", "n": "Copa x 220", "u": "caja x12", "p": 27654, "linea": "Impulsivos", "fam": 8, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Cookie", "a": "copa 220 cookie"}]},
+  {"id": "ki15", "n": "Copa x 220", "u": "caja x12", "p": 27654, "linea": "Impulsivos", "fam": 8, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Chocolate y DDL", "a": "Copa 220 Choco"}]},
+  {"id": "ki16", "n": "Copita x 110", "u": "caja x24", "p": 28915, "linea": "Impulsivos", "fam": 9, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "copita 110"}]},
+  {"id": "ki17", "n": "Cono Tu (Flama)", "u": "caja x14", "p": 30836, "linea": "Impulsivos", "fam": 10, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Dulce de Leche", "a": "cono tu ddl"}]},
+  {"id": "ki18", "n": "Cono Tu (Flama)", "u": "caja x14", "p": 30836, "linea": "Impulsivos", "fam": 10, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Americana", "a": "cono tu amer"}]},
+  {"id": "ki19", "n": "Pack Bomboncitos", "u": "caja x8", "p": 53762, "linea": "Impulsivos", "fam": 11, "fv": {"t": "caja", "txt": "Caja x8 surtida: sabores a disponibilidad"}, "sab": [{"s": "Surtido", "a": "bombocito surtido"}], "fr": 8, "fu": "pack"},
+  {"id": "ki20", "n": "Pack Bomboncitos", "u": "caja x8", "p": 53762, "linea": "Impulsivos", "fam": 11, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Americana", "a": "bombocito amer"}], "fr": 8, "fu": "pack"},
+  {"id": "ki21", "n": "Pack Bomboncitos", "u": "caja x8", "p": 53762, "linea": "Impulsivos", "fam": 11, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Dulce de Leche", "a": "bombocito ddl"}], "fr": 8, "fu": "pack"},
+  {"id": "ki22", "n": "Pack Bomboncitos", "u": "caja x8", "p": 53762, "linea": "Impulsivos", "fam": 11, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Menta", "a": "bombocito menta"}], "fr": 8, "fu": "pack"},
+  {"id": "ki23", "n": "Pack Bomboncitos", "u": "caja x8", "p": 53762, "linea": "Impulsivos", "fam": 11, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Pistacho", "a": "bombocito pistacho"}], "fr": 8, "fu": "pack"},
+  {"id": "ki24", "n": "Pack Bomboncitos", "u": "caja x8", "p": 53762, "linea": "Impulsivos", "fam": 11, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Seichoc", "a": "bmboncio seichoc"}], "fr": 8, "fu": "pack"},
+  {"id": "ki25", "n": "Carita", "u": "caja x20", "p": 22006, "linea": "Impulsivos", "fam": 12, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Crema del Cielo", "a": "carita cielo"}]},
+  {"id": "ki26", "n": "Carita", "u": "caja x20", "p": 22006, "linea": "Impulsivos", "fam": 12, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla", "a": "carita frut"}]},
+  {"id": "ki27", "n": "Carita", "u": "caja x20", "p": 22006, "linea": "Impulsivos", "fam": 12, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Chocolate y Vainilla", "a": "carita choco"}]},
+  {"id": "ki28", "n": "Sei Bom", "u": "caja x16", "p": 30388, "linea": "Impulsivos", "fam": 13, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Blanco", "a": "pal seibom blanco"}]},
+  {"id": "ki29", "n": "Sei Bom", "u": "caja x16", "p": 30388, "linea": "Impulsivos", "fam": 13, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Almendras", "a": "pal seibom almendras"}]},
+  {"id": "ki30", "n": "Sei Bom", "u": "caja x16", "p": 30388, "linea": "Impulsivos", "fam": 13, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Cookie", "a": "pal seibom cookie"}]},
+  {"id": "ki31", "n": "Sei Bom Pistacho", "u": "caja x14", "p": 47042, "linea": "Impulsivos", "fam": 13, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "pal seibom pistacho"}]},
+  {"id": "ki32", "n": "Palito Extra Acido", "u": "caja x24", "p": 21249, "linea": "Impulsivos", "fam": 14, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "pal acid"}]},
+  {"id": "ki33", "n": "Frisky", "u": "caja x24", "p": 21249, "linea": "Impulsivos", "fam": 14, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "pal frisky"}]},
+  {"id": "ki34", "n": "Alfajor Seichoc", "u": "caja x8", "p": 17283, "linea": "Impulsivos", "fam": 15, "fv": {"t": "caja", "txt": "Caja x8 cerrada"}, "sab": [{"s": "Chocolate y maní", "a": "Alfajor seichoc"}]},
+  {"id": "kp01", "n": "Pack Almendrado", "u": "caja Master x6", "p": 55834, "linea": "Postres", "fam": 16, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "almendrado"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp02", "n": "Pack Tricolor", "u": "caja Master x6", "p": 55834, "linea": "Postres", "fam": 16, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "tricolor"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp03", "n": "Surtido Tricolor y Almendras", "u": "caja Master x6", "p": 55834, "linea": "Postres", "fam": 16, "fv": {"t": "combo", "txt": "Caja surtida"}, "sab": [{"s": "", "a": "Trico y almend surt"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp04", "n": "Pack Suizo", "u": "caja Master x6", "p": 62844, "linea": "Postres", "fam": 16, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "suizo"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp05", "n": "Pack Escoces Clasico", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 17, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "escoces clasico"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp06", "n": "Pack Escoces Nevado", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 17, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "escoces nevado"}]},
+  {"id": "kp07", "n": "Pack Escoces Pistacho x8", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 17, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "escoces pistacho"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp08", "n": "Escoces Surtido", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 17, "fv": {"t": "combo", "txt": "Caja surtida x6: 3 negro + 2 nevado + 1 Pistacho"}, "sab": [{"s": "", "a": "Escoces surtido"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp09", "n": "Mini Torta Cookies x8", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 18, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "mini torta cookies"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp10", "n": "Pack Alfajor x8", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 19, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Clasico", "a": "alfajor clasico"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp11", "n": "Pack Alfajor x8", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 19, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Blanco", "a": "alfajor blanco"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp12", "n": "Pack Alfajor Surtido", "u": "caja Master x6", "p": 69881, "linea": "Postres", "fam": 19, "fv": {"t": "combo", "txt": "Caja x6: 3 Clásico + 3 Blanco"}, "sab": [{"s": "", "a": "alfajor surtido"}], "fr": 6, "fu": "caja x8"},
+  {"id": "kp13", "n": "Pack Tricolor Diet Fun", "u": "caja Master x6", "p": 86951, "linea": "Postres", "fam": 20, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "", "a": "tricolor diet"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp15", "n": "Torta Bombom", "u": "caja Master x6", "p": 67957, "linea": "Postres", "fam": 20, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Chocolate", "a": "torta bombon"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp16", "n": "Torta Cookies", "u": "caja Master x6", "p": 67957, "linea": "Postres", "fam": 20, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Cookies", "a": "torta cookies"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp17", "n": "Torta Isabela", "u": "caja Master x6", "p": 67957, "linea": "Postres", "fam": 20, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frtilla y DDL", "a": "torta isabella"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp18", "n": "Torta Bombon / Lemon Pie", "u": "caja Master x6", "p": 67957, "linea": "Postres", "fam": 20, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Lemon Pie", "a": "torta lemon pie"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp19", "n": "Torta Surtida", "u": "caja Master x6", "p": 67957, "linea": "Postres", "fam": 20, "fv": {"t": "combo", "txt": "Caja surtida x6: 2 Cookies + 2 Bombón + 2 Isabella"}, "sab": [{"s": "", "a": "torta surtida"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp20", "n": "Pote Sin Guten 0,750 Lts Choco", "u": "caja x6", "p": 53158, "linea": "Postres", "fam": 21, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Choc y DDL", "a": "pote choco ddl"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp21", "n": "Pote Sin Guten 0,750 Lts Fru", "u": "caja x6", "p": 53158, "linea": "Postres", "fam": 21, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla y Americana", "a": "pote fru amer"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp22", "n": "Pote Sin Guten 0,750 Lts Limon", "u": "caja x6", "p": 53158, "linea": "Postres", "fam": 21, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Limon", "a": "pote limon"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp23", "n": "Pote Gelato Fru a la Crem 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla a la Crema", "a": "pote fru a la crem"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp24", "n": "Pote Gelato Super Choco 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Super Chocolate", "a": "pote super choco"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp25", "n": "Pote Gelato DDL 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "DDL Granizado", "a": "Pote ddl"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp26", "n": "Pote Gelato Cookies 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Crema Cookies", "a": "pote cookies"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp27", "n": "Pote Gelato Seichoc 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Seichoc", "a": "pote seichoc"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp28", "n": "Pote Gelato Surtido", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja x8 surtida: sabores a disponibilidad"}, "sab": [{"s": "", "a": "pote gelato surtido"}]},
+  {"id": "kp29", "n": "Pack Pote Dubai 360cc", "u": "caja x8", "p": 59771, "linea": "Postres", "fam": 23, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Pistacho y Chocolate", "a": "pote dubai"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp30", "n": "Pack 0,750 Lts Vegano", "u": "caja x8", "p": 53173, "linea": "Postres", "fam": 24, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Choc con Almendras y Vainilla", "a": "pote vegano"}], "fr": 8, "fu": "unidad"},
+  {"id": "kp32", "n": "Pote Funcional 160gr", "u": "caja x6", "p": 64552, "linea": "Postres", "fam": 24, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Chocolate y Vainilla", "a": "Pote funcional"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp33", "n": "Balde 2 Lt", "u": "caja x9", "p": 113940, "linea": "Postres", "fam": 25, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Pistacho, Flan y Cookies", "a": "Bade2 pist, flan y co"}]},
+  {"id": "kp34", "n": "Balde 2 Lt", "u": "caja x9", "p": 113940, "linea": "Postres", "fam": 25, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Flan, Granizado y DDL", "a": "balde2 flan, gra y ddl"}]},
+  {"id": "kp35", "n": "Baldes x3 Lt Banana, Flan y Graniz", "u": "unidad", "p": 12659, "linea": "Postres", "fam": 26, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Banana, Flan y Graniz", "a": "balde3 bnana, flan y g"}]},
+  {"id": "kp36", "n": "Baldes x3 Lt Choco, Fru y DDL", "u": "unidad", "p": 12659, "linea": "Postres", "fam": 26, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Choco fru ddl", "a": "balde3 choco fru ddl"}]},
+  {"id": "kp37", "n": "Baldes x3 Lt Amer DDl Fru", "u": "unidad", "p": 12659, "linea": "Postres", "fam": 26, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Amer DDl Frut", "a": "balde3 amer ddl fru"}]},
+  {"id": "kp38", "n": "Baldes x3 Lt Tiramizu DDl Tramont", "u": "unidad", "p": 12659, "linea": "Postres", "fam": 26, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Tiramizu DDl  Tramontana", "a": "balde3 tiramis ddl tramont"}]},
+  {"id": "kp39", "n": "Baldes x3 Lt Amer DDL Choco y Frut", "u": "unidad", "p": 12659, "linea": "Postres", "fam": 26, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Amer DDL Choco y Frut", "a": "balde3 amer ddl choco y frut"}]},
+  {"id": "kp40", "n": "Baldes x3 Lt Choco DDL Flan y Graniz", "u": "unidad", "p": 12659, "linea": "Postres", "fam": 26, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Choco DDL Flan y Granz", "a": "balde3 choco ddl faln y graniz"}]},
+  {"id": "kp44", "n": "Baldes x5 Lt", "u": "unidad", "p": 17799, "linea": "Postres", "fam": 27, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Americana", "a": "balde5 amer"}]},
+  {"id": "kp45", "n": "Baldes x5 Lt", "u": "unidad", "p": 17799, "linea": "Postres", "fam": 27, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "DDL", "a": "balde5 ddl"}]},
+  {"id": "kp46", "n": "Baldes x5 Lt", "u": "unidad", "p": 17799, "linea": "Postres", "fam": 27, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Chocolate", "a": "balde5 choco"}]},
+  {"id": "kp47", "n": "Baldes x5 Lt", "u": "unidad", "p": 17799, "linea": "Postres", "fam": 27, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Frutilla", "a": "balde5 fru"}]},
+  {"id": "ki35", "n": "Pote Arandanos Bañados x12", "u": "caja x12", "p": 76430, "linea": "Impulsivos", "fam": 28, "fv": {"t": "unidades", "permitidos": [4, 6], "txt": "Por unidad: 4 o 6 (o caja x12). Sugerido: caja surtida 6 arándanos + 6 frambuesas"}, "sab": [{"s": "", "a": "arandano"}], "fr": 12, "fu": "unidad"},
+  {"id": "ki36", "n": "Pote Frambuesas Bañadas x12", "u": "caja x12", "p": 76429, "linea": "Impulsivos", "fam": 28, "fv": {"t": "unidades", "permitidos": [4, 6], "txt": "Por unidad: 4 o 6 (o caja x12). Sugerido: caja surtida 6 frambuesas + 6 arándanos"}, "sab": [{"s": "", "a": "frambuesa"}], "fr": 12, "fu": "unidad"},
+  {"id": "kl01", "n": "Lata Comun", "u": "lata", "p": 44768, "linea": "Granel", "fam": 30, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Chocolate", "a": "lata comun choco"}, {"s": "Dulce de Leche", "a": "lata comun ddl"}, {"s": "Frutilla", "a": "lata comun fru"}, {"s": "Americana", "a": "lata comun amer"}, {"s": "Vainilla", "a": "lata comun vain"}]},
+  {"id": "kl02", "n": "Lata Especial", "u": "lata", "p": 50937, "linea": "Granel", "fam": 31, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Granizado", "a": "lata esp granizado"}, {"s": "Tramontana", "a": "lata esp tramontana"}, {"s": "Flan", "a": "lata esp flan"}]},
+  {"id": "kl03", "n": "Lata Super Especial", "u": "lata", "p": 56644, "linea": "Granel", "fam": 32, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Pistacho", "a": "lata super pistacho"}, {"s": "Crema Cookies", "a": "lata super cookies"}, {"s": "Tiramisu", "a": "lata super tiramisu"}]},
+  {"id": "kl04", "n": "Lata Licencias", "u": "lata", "p": 59477, "linea": "Granel", "fam": 33, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Licencia 1", "a": "lata lic 1"}, {"s": "Licencia 2", "a": "lata lic 2"}]}
 ];
 // Materiales que se entregan en comodato: van en el pedido pero NO suman al total.
 var MATERIALES_DEF=['freezer + comodato','veleta','totem c/display','caja material pop','saltarines','cenefa','cartel impulsivos sei tu','display'];
@@ -1274,9 +1307,7 @@ function startApp(){
   try{repararEsP();}catch(e){debugLog('error','reparar clientes trabados: '+e.message);}                // destraba los que quedaron como clientes por el bug viejo
   try{migrarFraccionProductos();}catch(e){debugLog('error','fraccion de productos: '+e.message);}
   try{migrarPreciosSet26();}catch(e){debugLog('error','lista de precios: '+e.message);}
-  try{migrarPreciosDic26();}catch(e){debugLog('error','lista de precios dic: '+e.message);}
-  try{migrarFormasVenta();}catch(e){debugLog('error','formas de venta: '+e.message);}
-  try{restaurarAbreviaciones();}catch(e){debugLog('error','abreviaciones: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
+  try{migrarCatalogoPlanilla();}catch(e){debugLog('error','catalogo planilla: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
   try{sincronizarClientesConPedidos();}catch(e){debugLog('error','clientes con pedido: '+e.message);}
   try{revisarClientesInactivos();}catch(e){debugLog('error','regla de clientes inactivos: '+e.message);}
   setTimeout(function(){try{migrarProspeccionMiercoles();}catch(e){debugLog('error','prospeccion miercoles: '+e.message);}},3000);
@@ -4910,7 +4941,7 @@ function pedActualDesdePedido(p){
   var items={},frac={},mats={},perdidos=[];
   (p.items||[]).forEach(function(it){
     var prod=productos().find(function(x){return x.id===it.id;});
-    if(!prod){perdidos.push(it.n+(it.s?' '+it.s:''));return;}
+    if(!prod){var _m=buscarRenglonViejo(it);if(_m){var _k=_m.p.id+'|'+_m.i;if(it.fr&&fracDe(_m.p))frac[_k]=(frac[_k]||0)+Number(it.q||0);else items[_k]=(items[_k]||0)+Number(it.q||0);return;}perdidos.push(it.n+(it.s?' '+it.s:''));return;}
     // El renglon guardado no trae el indice del sabor: se busca por sabor y,
     // si no, por abreviacion. Asi sobrevive a que se reordenen los sabores.
     var idx=(prod.sab||[]).findIndex(function(sb){return (sb.s||'')===(it.s||'');});
@@ -5053,12 +5084,18 @@ function renderPedido(){
   h+='</div>';
   // Productos de la linea, un renglon por sabor
   h+='<div style="max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch">';
-  var hay=false;
+  var hay=false,_fam=null,_nPrev=null,_fvPrev=null;
   productos().filter(function(p){return p.linea===pedActual.linea&&productoVisibleEnPedido(p);}).forEach(function(p){
     hay=true;
     var fq=fvDe(p)&&(fvDe(p).t==='combo'||fvDe(p).t==='caja')?null:fracDe(p);
-    h+='<div style="margin-bottom:8px"><div style="font-size:12px;font-weight:800">'+es(p.n)+' <span style="font-weight:400;color:var(--muted)">'+es(p.u)+' · '+plata(p.p)+'</span></div>';
-    if(fvDe(p))h+='<div style="font-size:10.5px;color:var(--yellow,#fbbf24);padding-left:8px;margin:1px 0 2px">&#9888; '+es(fvTexto(p))+'</div>';
+    // v10.5: los productos de una misma familia van juntos en un recuadro
+    var _f=p.fam!==undefined?p.fam:p.id;
+    if(_f!==_fam){if(_fam!==null)h+='</div>';h+='<div style="border:1px solid var(--border);border-radius:10px;padding:8px 8px 4px;margin-bottom:10px">';_fam=_f;_nPrev=null;_fvPrev=null;}
+    var _mismo=_nPrev===p.n+'|'+p.u+'|'+p.p;_nPrev=p.n+'|'+p.u+'|'+p.p;
+    var _fvT=fvTexto(p),_fvRep=_fvT===_fvPrev;_fvPrev=_fvT;
+    if(_mismo)h+='<div style="margin-bottom:2px"><div style="display:none">';
+    else h+='<div style="margin-bottom:6px"><div style="font-size:12px;font-weight:800">'+es(p.n)+' <span style="font-weight:400;color:var(--muted)">'+es(p.u)+' · '+plata(p.p)+'</span></div>';
+    if(fvDe(p)&&!(_mismo&&_fvRep))h+='<div style="font-size:10.5px;color:var(--yellow,#fbbf24);padding-left:8px;margin:1px 0 2px">&#9888; '+es(fvTexto(p))+'</div>';
     if(p.oculto)h+='<div style="font-size:10.5px;color:var(--red);padding-left:8px">Ya no se vende así: pasalo a la caja surtida.</div>';
     if(fq)h+='<div style="font-size:10px;color:var(--cyan);padding-left:8px">Suelto: '+es(plu(fq.fu,2))+' · '+plata(fq.pu)+' c/u ('+fq.fr+' por caja)</div>';
     if(fq)h+='<div style="display:flex;gap:8px;padding-left:8px;margin-top:3px"><span style="flex:1"></span><span style="width:62px;text-align:center;font-size:9px;color:var(--muted);text-transform:uppercase">Cajas</span><span style="width:62px;text-align:center;font-size:9px;color:var(--muted);text-transform:uppercase">'+es(plu(fq.fu,2))+'</span></div>';
@@ -5074,6 +5111,7 @@ function renderPedido(){
     });
     h+='</div>';
   });
+  if(_fam!==null)h+='</div>';
   if(!hay)h+='<div class="empty">No hay productos en esta linea</div>';
   h+='</div>';
   // Notas
@@ -11805,4 +11843,37 @@ function restaurarAbreviaciones(){
   fsSetConfig({productos:ps,aliasV:1});
   logEvento('sistema','','','Abreviaciones del pedido restauradas a las de antes ('+n+' sabores)','','');
   toast('Abreviaciones restauradas. Los sabores nuevos quedaron sin abreviación: completalas en el catálogo','ok');
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.5 — CATÁLOGO DESDE LA PLANILLA DE JORGE
+// Reemplaza el catálogo por el de la planilla (nombres, abreviaciones, precios,
+// cajas y regla de venta de cada renglón). Los productos que se agregaron a mano
+// desde Config (id que empieza con x) se conservan al final.
+// Los pedidos viejos se reconocen por la abreviación (buscarRenglonViejo).
+// ═════════════════════════════════════════════════════════════════════
+function migrarCatalogoPlanilla(){
+  if(!D.user||D.user.r!=='admin'||!CFG_CARGADA)return;
+  if((Number(D.cfg.catalogoPlanillaV)||0)>=1)return;
+  var propios=(D.cfg.productos||[]).filter(function(p){return /^x/.test(String(p.id));});
+  var ps=JSON.parse(JSON.stringify(PRODUCTOS_DEF)).concat(propios);
+  D.cfg.productos=ps;
+  var marcas={catalogoPlanillaV:1,preciosDic26:1,formasVentaV:1,aliasV:1,preciosSet26:2};
+  Object.keys(marcas).forEach(function(k){D.cfg[k]=marcas[k];});
+  var up={productos:ps};Object.keys(marcas).forEach(function(k){up[k]=marcas[k];});
+  fsSetConfig(up);
+  logEvento('sistema','','','Catálogo cargado desde la planilla del 16/12/2026 ('+PRODUCTOS_DEF.length+' productos)','','');
+  toast('Catálogo actualizado con tu planilla: '+PRODUCTOS_DEF.length+' productos','ok');
+}
+// Abreviaciones viejas que en la planilla quedaron escritas distinto
+var ABREV_VIEJA_A_NUEVA={'pa limon':'pal','piccole fru':'Pal piccole','piccole anana':'Pal piccole','piccole nar':'Pal piccole','pal frutifrocen':'pal frutifrozen','pal crema choco':'pal crem choco','pal crema super':'pal crem super','pal crema fru':'pal crem fru','premium fru':'pote fru a la crem','premium choco':'pote super choco','premium ddl':'Pote ddl','premium cookies':'pote cookies','cormillot choco':'Pote funcional','torta isabella fru':'torta isabella','escoces cla y nev':'escoces clasico'};
+function buscarRenglonViejo(it){
+  var a=String(it.a||'').trim();
+  if(typeof ALIAS_101_A_VIEJO!=='undefined'&&ALIAS_101_A_VIEJO[a])a=ALIAS_101_A_VIEJO[a];
+  if(ABREV_VIEJA_A_NUEVA[a])a=ABREV_VIEJA_A_NUEVA[a];
+  var la=a.toLowerCase(),ps=productos();
+  for(var j=0;j<ps.length;j++){var sb=ps[j].sab||[];for(var i=0;i<sb.length;i++){if(la&&String(sb[i].a||'').trim().toLowerCase()===la)return {p:ps[j],i:i};}}
+  var nn=normTxt((it.n||'')+' '+(it.s||''));
+  for(j=0;j<ps.length;j++){sb=ps[j].sab||[];for(i=0;i<sb.length;i++){if(normTxt(ps[j].n+' '+(sb[i].s||''))===nn)return {p:ps[j],i:i};}}
+  return null;
 }
