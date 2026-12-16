@@ -1,3 +1,16 @@
+# CRM-Jorge — Versión 10.6 · Arreglo del pedido + latas + sin gluten surtido
+
+**Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.6 - 16/12/2026**.
+**Entrá una vez como JL** para que se agreguen los sabores de las latas y el surtido de sin gluten.
+
+- Arreglado: en el pedido desaparecían productos (Palito Crema Super Crema y Frutilla, las tortas,
+  los escoceses, alfajores, tricolor, suizo, etc.). Ahora aparece todo el catálogo: cada producto
+  con su caja y, como opción aparte, el surtido.
+- Potes: "Pote Sin Gluten Surtido" nuevo (caja x6) y "Pote Gelato Surtido" (caja x8).
+- Latas: sabores de la lista del 16/12 (Común 13, Especial 12, Super Especiales 11, Licencias 4).
+
+---
+
 # CRM-Jorge — Versión 10.5 · Catálogo de tu planilla
 
 **Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.5 - 16/12/2026**.

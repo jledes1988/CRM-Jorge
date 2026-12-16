@@ -4,7 +4,7 @@
 
 // Version de la app: actualizar en CADA entrega para poder verificar
 // que version tiene cargada cada dispositivo (login y Config > Debug)
-var VERSION='10.5 - 16/12/2026';
+var VERSION='10.6 - 16/12/2026';
 
 var ET=['Nuevo Prospecto','Contactado','Propuesta Enviada','Sin Respuesta','Negociacion','Cliente Activo'];
 var SA=['No Le Interesa','Perdido'];
@@ -83,6 +83,7 @@ var PRODUCTOS_DEF=[
   {"id": "kp20", "n": "Pote Sin Guten 0,750 Lts Choco", "u": "caja x6", "p": 53158, "linea": "Postres", "fam": 21, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Choc y DDL", "a": "pote choco ddl"}], "fr": 6, "fu": "unidad"},
   {"id": "kp21", "n": "Pote Sin Guten 0,750 Lts Fru", "u": "caja x6", "p": 53158, "linea": "Postres", "fam": 21, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla y Americana", "a": "pote fru amer"}], "fr": 6, "fu": "unidad"},
   {"id": "kp22", "n": "Pote Sin Guten 0,750 Lts Limon", "u": "caja x6", "p": 53158, "linea": "Postres", "fam": 21, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Limon", "a": "pote limon"}], "fr": 6, "fu": "unidad"},
+  {"id": "kp22s", "n": "Pote Sin Gluten 0,750 Lts Surtido", "u": "caja x6", "p": 53158, "linea": "Postres", "fam": 21, "fv": {"t": "caja", "txt": "Caja x6 surtida: sabores a disponibilidad"}, "sab": [{"s": "", "a": "pote sin gluten surtido"}]},
   {"id": "kp23", "n": "Pote Gelato Fru a la Crem 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Frutilla a la Crema", "a": "pote fru a la crem"}], "fr": 8, "fu": "unidad"},
   {"id": "kp24", "n": "Pote Gelato Super Choco 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "Super Chocolate", "a": "pote super choco"}], "fr": 8, "fu": "unidad"},
   {"id": "kp25", "n": "Pote Gelato DDL 0,750 Lts", "u": "caja x8", "p": 53156, "linea": "Postres", "fam": 22, "fv": {"t": "caja", "txt": "Caja cerrada"}, "sab": [{"s": "DDL Granizado", "a": "Pote ddl"}], "fr": 8, "fu": "unidad"},
@@ -106,10 +107,10 @@ var PRODUCTOS_DEF=[
   {"id": "kp47", "n": "Baldes x5 Lt", "u": "unidad", "p": 17799, "linea": "Postres", "fam": 27, "fv": {"t": "caja", "txt": "Por unidad"}, "sab": [{"s": "Frutilla", "a": "balde5 fru"}]},
   {"id": "ki35", "n": "Pote Arandanos Bañados x12", "u": "caja x12", "p": 76430, "linea": "Impulsivos", "fam": 28, "fv": {"t": "unidades", "permitidos": [4, 6], "txt": "Por unidad: 4 o 6 (o caja x12). Sugerido: caja surtida 6 arándanos + 6 frambuesas"}, "sab": [{"s": "", "a": "arandano"}], "fr": 12, "fu": "unidad"},
   {"id": "ki36", "n": "Pote Frambuesas Bañadas x12", "u": "caja x12", "p": 76429, "linea": "Impulsivos", "fam": 28, "fv": {"t": "unidades", "permitidos": [4, 6], "txt": "Por unidad: 4 o 6 (o caja x12). Sugerido: caja surtida 6 frambuesas + 6 arándanos"}, "sab": [{"s": "", "a": "frambuesa"}], "fr": 12, "fu": "unidad"},
-  {"id": "kl01", "n": "Lata Comun", "u": "lata", "p": 44768, "linea": "Granel", "fam": 30, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Chocolate", "a": "lata comun choco"}, {"s": "Dulce de Leche", "a": "lata comun ddl"}, {"s": "Frutilla", "a": "lata comun fru"}, {"s": "Americana", "a": "lata comun amer"}, {"s": "Vainilla", "a": "lata comun vain"}]},
-  {"id": "kl02", "n": "Lata Especial", "u": "lata", "p": 50937, "linea": "Granel", "fam": 31, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Granizado", "a": "lata esp granizado"}, {"s": "Tramontana", "a": "lata esp tramontana"}, {"s": "Flan", "a": "lata esp flan"}]},
-  {"id": "kl03", "n": "Lata Super Especial", "u": "lata", "p": 56644, "linea": "Granel", "fam": 32, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Pistacho", "a": "lata super pistacho"}, {"s": "Crema Cookies", "a": "lata super cookies"}, {"s": "Tiramisu", "a": "lata super tiramisu"}]},
-  {"id": "kl04", "n": "Lata Licencias", "u": "lata", "p": 59477, "linea": "Granel", "fam": 33, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Licencia 1", "a": "lata lic 1"}, {"s": "Licencia 2", "a": "lata lic 2"}]}
+  {"id": "kl01", "n": "Lata Comun", "u": "lata", "p": 44768, "linea": "Granel", "fam": 30, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Americana", "a": "lata comun amer"}, {"s": "Ananá", "a": "lata comun anana"}, {"s": "Banana", "a": "lata comun banana"}, {"s": "Chocolate", "a": "lata comun choco"}, {"s": "Crema del Cielo", "a": "lata comun crema del cielo"}, {"s": "Dulce de Leche", "a": "lata comun ddl"}, {"s": "Durazno", "a": "lata comun durazno"}, {"s": "Frutilla a la Crema", "a": "lata comun frutilla a la crema"}, {"s": "Frutilla al Agua", "a": "lata comun frutilla al agua"}, {"s": "Limón", "a": "lata comun limon"}, {"s": "Limón a la Reina", "a": "lata comun limon a la reina"}, {"s": "Multisabor Kids", "a": "lata comun multisabor kids"}, {"s": "Vainilla", "a": "lata comun vain"}]},
+  {"id": "kl02", "n": "Lata Especial", "u": "lata", "p": 50937, "linea": "Granel", "fam": 31, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Banana Split", "a": "lata esp banana split"}, {"s": "Bananita Dolca", "a": "lata esp bananita dolca"}, {"s": "DDL Granizado", "a": "lata esp ddl granizado"}, {"s": "Flan", "a": "lata esp flan"}, {"s": "Frutos Patagónicos", "a": "lata esp frutos patagonicos"}, {"s": "Granizado", "a": "lata esp granizado"}, {"s": "Mantecol", "a": "lata esp mantecol"}, {"s": "Mascarpone", "a": "lata esp mascarpone"}, {"s": "Menta Granizada", "a": "lata esp menta granizada"}, {"s": "Super Dulce de Leche", "a": "lata esp super dulce de leche"}, {"s": "Tiramisú", "a": "lata esp tiramisu"}, {"s": "Tramontana", "a": "lata esp tramontana"}]},
+  {"id": "kl03", "n": "Lata Super Especial", "u": "lata", "p": 56644, "linea": "Granel", "fam": 32, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Cereza", "a": "lata super cereza"}, {"s": "Chocolate Blanco", "a": "lata super chocolate blanco"}, {"s": "Chocolate Dubai", "a": "lata super chocolate dubai"}, {"s": "Chocolate c/Almendras", "a": "lata super chocolate c/almendras"}, {"s": "Chocolate Marroc", "a": "lata super chocolate marroc"}, {"s": "Dulce de Leche c/Nuez", "a": "lata super dulce de leche c/nuez"}, {"s": "Dulce de Leche Sei Tu", "a": "lata super dulce de leche sei tu"}, {"s": "Oreo", "a": "lata super oreo"}, {"s": "Pistacho", "a": "lata super pistacho"}, {"s": "Sambayón", "a": "lata super sambayon"}, {"s": "Super Chocolate Sei Tu", "a": "lata super super chocolate sei tu"}]},
+  {"id": "kl04", "n": "Lata Licencias", "u": "lata", "p": 59477, "linea": "Granel", "fam": 33, "fv": {"t": "caja", "txt": "Lata cerrada"}, "sab": [{"s": "Chocolate Milka Mousse", "a": "lata lic chocolate milka mousse"}, {"s": "Chocolate Shot", "a": "lata lic chocolate shot"}, {"s": "Dulce de Leche Oreo", "a": "lata lic dulce de leche oreo"}, {"s": "Frutilla Cadbury", "a": "lata lic frutilla cadbury"}]}
 ];
 // Materiales que se entregan en comodato: van en el pedido pero NO suman al total.
 var MATERIALES_DEF=['freezer + comodato','veleta','totem c/display','caja material pop','saltarines','cenefa','cartel impulsivos sei tu','display'];
@@ -1307,7 +1308,8 @@ function startApp(){
   try{repararEsP();}catch(e){debugLog('error','reparar clientes trabados: '+e.message);}                // destraba los que quedaron como clientes por el bug viejo
   try{migrarFraccionProductos();}catch(e){debugLog('error','fraccion de productos: '+e.message);}
   try{migrarPreciosSet26();}catch(e){debugLog('error','lista de precios: '+e.message);}
-  try{migrarCatalogoPlanilla();}catch(e){debugLog('error','catalogo planilla: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
+  try{migrarCatalogoPlanilla();}catch(e){debugLog('error','catalogo planilla: '+e.message);}
+  try{migrarCatalogoV2();}catch(e){debugLog('error','catalogo v2: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
   try{sincronizarClientesConPedidos();}catch(e){debugLog('error','clientes con pedido: '+e.message);}
   try{revisarClientesInactivos();}catch(e){debugLog('error','regla de clientes inactivos: '+e.message);}
   setTimeout(function(){try{migrarProspeccionMiercoles();}catch(e){debugLog('error','prospeccion miercoles: '+e.message);}},3000);
@@ -5093,7 +5095,7 @@ function renderPedido(){
     if(_f!==_fam){if(_fam!==null)h+='</div>';h+='<div style="border:1px solid var(--border);border-radius:10px;padding:8px 8px 4px;margin-bottom:10px">';_fam=_f;_nPrev=null;_fvPrev=null;}
     var _mismo=_nPrev===p.n+'|'+p.u+'|'+p.p;_nPrev=p.n+'|'+p.u+'|'+p.p;
     var _fvT=fvTexto(p),_fvRep=_fvT===_fvPrev;_fvPrev=_fvT;
-    if(_mismo)h+='<div style="margin-bottom:2px"><div style="display:none">';
+    if(_mismo)h+='<div style="margin-bottom:2px">';
     else h+='<div style="margin-bottom:6px"><div style="font-size:12px;font-weight:800">'+es(p.n)+' <span style="font-weight:400;color:var(--muted)">'+es(p.u)+' · '+plata(p.p)+'</span></div>';
     if(fvDe(p)&&!(_mismo&&_fvRep))h+='<div style="font-size:10.5px;color:var(--yellow,#fbbf24);padding-left:8px;margin:1px 0 2px">&#9888; '+es(fvTexto(p))+'</div>';
     if(p.oculto)h+='<div style="font-size:10.5px;color:var(--red);padding-left:8px">Ya no se vende así: pasalo a la caja surtida.</div>';
@@ -11858,7 +11860,7 @@ function migrarCatalogoPlanilla(){
   var propios=(D.cfg.productos||[]).filter(function(p){return /^x/.test(String(p.id));});
   var ps=JSON.parse(JSON.stringify(PRODUCTOS_DEF)).concat(propios);
   D.cfg.productos=ps;
-  var marcas={catalogoPlanillaV:1,preciosDic26:1,formasVentaV:1,aliasV:1,preciosSet26:2};
+  var marcas={catalogoPlanillaV:2,preciosDic26:1,formasVentaV:1,aliasV:1,preciosSet26:2};
   Object.keys(marcas).forEach(function(k){D.cfg[k]=marcas[k];});
   var up={productos:ps};Object.keys(marcas).forEach(function(k){up[k]=marcas[k];});
   fsSetConfig(up);
@@ -11876,4 +11878,27 @@ function buscarRenglonViejo(it){
   var nn=normTxt((it.n||'')+' '+(it.s||''));
   for(j=0;j<ps.length;j++){sb=ps[j].sab||[];for(i=0;i<sb.length;i++){if(normTxt(ps[j].n+' '+(sb[i].s||''))===nn)return {p:ps[j],i:i};}}
   return null;
+}
+
+// v10.6 — sabores de las latas (lista del 16/12) y Pote Sin Gluten Surtido.
+// Solo toca esos productos: el resto del catálogo queda como está.
+function migrarCatalogoV2(){
+  if(!D.user||D.user.r!=='admin'||!CFG_CARGADA)return;
+  if((Number(D.cfg.catalogoPlanillaV)||0)>=2)return;
+  if((Number(D.cfg.catalogoPlanillaV)||0)<1)return; // primero corre migrarCatalogoPlanilla (ya trae todo)
+  var ps=JSON.parse(JSON.stringify(D.cfg.productos||[])),def={};
+  PRODUCTOS_DEF.forEach(function(p){def[p.id]=p;});
+  ['kl01','kl02','kl03','kl04'].forEach(function(id){
+    var p=ps.find(function(x){return x.id===id;});
+    if(p)p.sab=JSON.parse(JSON.stringify(def[id].sab));
+  });
+  if(!ps.some(function(x){return x.id==='kp22s';})){
+    var i=ps.findIndex(function(x){return x.id==='kp22';});
+    var nuevo=JSON.parse(JSON.stringify(def.kp22s));
+    if(i>=0){nuevo.fam=ps[i].fam;ps.splice(i+1,0,nuevo);}else ps.push(nuevo);
+  }
+  D.cfg.productos=ps;D.cfg.catalogoPlanillaV=2;
+  fsSetConfig({productos:ps,catalogoPlanillaV:2});
+  logEvento('sistema','','','Catálogo: sabores de las latas y Pote Sin Gluten Surtido','','');
+  toast('Sabores de las latas y Pote Sin Gluten Surtido agregados','ok');
 }
