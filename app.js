@@ -4,7 +4,7 @@
 
 // Version de la app: actualizar en CADA entrega para poder verificar
 // que version tiene cargada cada dispositivo (login y Config > Debug)
-var VERSION='10.6 - 16/12/2026';
+var VERSION='10.8 - 17/12/2026';
 
 var ET=['Nuevo Prospecto','Contactado','Propuesta Enviada','Sin Respuesta','Negociacion','Cliente Activo'];
 var SA=['No Le Interesa','Perdido'];
@@ -3868,6 +3868,7 @@ function htmlDeudoresPanel(lista,tot){
     if(_an)h+='<div onclick="abrirRevisarDeudas()" style="margin:0 0 10px;padding:9px 12px;border-radius:8px;border:1px solid var(--orange);color:var(--orange);font-size:12px;font-weight:700;cursor:pointer">&#9888; Hay '+_an+' deuda'+(_an>1?'s':'')+' que no coincide'+(_an>1?'n':'')+' con los pedidos. Tocá para revisar.</div>';
   }
   if(puedeCorregirSaldo()&&lista.length)h+=resumenCtrlHTML(lista);
+  if(D.user&&D.user.r==='admin')h+='<button class="btn sec" onclick="abrirSaldosMasivo()" style="margin:0 0 10px">&#9998; Editar saldos en masa (A-Z)</button>';
   if(!lista.length){
     h+='<div class="empty">Nadie debe nada.<br><span style="font-size:11px">La deuda se genera sola cuando guardas un pedido y elegis que no lo cobraste entero.</span></div></div>';
     return h;
@@ -4968,8 +4969,8 @@ function pedActualDesdePedido(p){
 function textoPedidoGuardado(pid){
   var p=D.ped.find(function(x){return x.id===pid;});if(!p)return '';
   var prev=pedActual;
-  try{pedActual=pedActualDesdePedido(p).ped;return textoFabrica();}
-  finally{pedActual=prev;}
+  try{pedActual=pedActualDesdePedido(p).ped;_lineasForzadas=lineasDePedidoGuardado(p);return textoFabrica();}
+  finally{pedActual=prev;_lineasForzadas=null;}
 }
 function enviarPedidoGuardadoWA(pid,fijo){
   var txt=textoPedidoGuardado(pid);
@@ -5193,7 +5194,7 @@ function textoFabrica(){
   }
   var mats=Object.keys(pedActual.mats);
   if(mats.length){L.push('');mats.forEach(function(m){L.push('1 '+m);});}
-  var li=lineasPedido();
+  var li=_lineasForzadas||lineasPedido();
   if(li.length){L.push('');L.push('pedido');li.forEach(function(x){L.push(x);});}
   if(pedActual.obs){L.push('');L.push(pedActual.obs);}
   if(pedActual.notaPago){L.push('');L.push(pedActual.notaPago.toUpperCase());}
@@ -11901,4 +11902,147 @@ function migrarCatalogoV2(){
   fsSetConfig({productos:ps,catalogoPlanillaV:2});
   logEvento('sistema','','','Catálogo: sabores de las latas y Pote Sin Gluten Surtido','','');
   toast('Sabores de las latas y Pote Sin Gluten Surtido agregados','ok');
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.7 — EDICIÓN MASIVA DE SALDOS (solo admin)
+// Lista de todos los clientes por orden alfabético con su saldo. El admin
+// escribe el saldo real (el de la administración) en los que hagan falta y
+// guarda todo junto. Cada diferencia se registra con las mismas reglas de
+// "Corregir saldo": si sube, es el último pedido impago; si baja, es un pago
+// (o un ajuste sin plata, según se elija). Las ventas no cambian.
+// ═════════════════════════════════════════════════════════════════════
+var gMasa={q:'',solo:false,val:{}};
+function clientesMasa(){
+  return D.cli.filter(function(c){return !c.esP||saldoDe(c.id)!==0;})
+    .sort(function(a,b){return normTxt(a.nm).localeCompare(normTxt(b.nm),'es');});
+}
+function _valMasa(cid){
+  var v=gMasa.val[cid];
+  if(v===undefined||v===''||v===null)return null;
+  var n=Math.round(Number(String(v).replace(/[.\s$]/g,'').replace(',','.')));
+  return isNaN(n)?null:n;
+}
+function cambiosMasa(){
+  return Object.keys(gMasa.val).map(function(cid){
+    var r=_valMasa(cid);if(r===null)return null;
+    var dif=r-saldoDe(cid);if(!dif)return null;
+    return {cid:cid,real:r,dif:dif};
+  }).filter(Boolean);
+}
+function abrirSaldosMasivo(){
+  if(!D.user||D.user.r!=='admin'){toast('Solo el administrador','err');return;}
+  gMasa={q:'',solo:false,val:{}};
+  var h='<div style="font-size:12px;color:var(--muted);margin-bottom:8px">Escribí el saldo real (el de la administración) solo en los clientes que cambian. Los que dejes como están no se tocan. Si sube, se toma como el último pedido impago; si baja, como un pago.</div>';
+  h+='<input class="fi" id="masaQ" autocomplete="off" placeholder="&#128269; Buscar cliente, barrio o vendedor..." oninput="gMasa.q=this.value;pintarMasa()" style="margin-bottom:6px">';
+  h+='<label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:8px"><input type="checkbox" id="masaSolo" onchange="gMasa.solo=this.checked;pintarMasa()"> Ver solo los que tienen saldo</label>';
+  h+='<div id="masaLista" style="max-height:48vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px"></div>';
+  h+='<div class="fl" style="margin-top:10px">Cuando el saldo baja, ¿qué pasó?</div>';
+  h+='<label style="display:flex;gap:8px;font-size:12.5px;padding:3px 0"><input type="radio" name="masaTipo" value="pago" checked> Entró plata (pago)</label>';
+  h+='<label style="display:flex;gap:8px;font-size:12.5px;padding:3px 0"><input type="radio" name="masaTipo" value="ajuste"> No entró plata (ajuste / nota de crédito)</label>';
+  h+='<div class="fg" style="margin-top:6px"><label class="fl">Fecha de los pagos</label><input class="fi" type="date" id="masaFecha" value="'+today()+'" max="'+today()+'" style="margin:0"></div>';
+  h+='<div class="fg"><label class="fl">Motivo (queda en cada cuenta)</label><input class="fi" id="masaNota" value="Control con administración '+fCorta(today())+'" style="margin:0"></div>';
+  h+='<button class="btn" id="masaBtn" onclick="guardarSaldosMasivo()" style="margin:0">Guardar cambios</button>';
+  oMod('Editar saldos en masa',h);
+  pintarMasa();
+}
+function pintarMasa(){
+  var el=document.getElementById('masaLista');if(!el)return;
+  var q=normTxt(gMasa.q),h='',letra='',n=0;
+  clientesMasa().forEach(function(c){
+    var sal=saldoDe(c.id);
+    if(gMasa.solo&&!sal&&_valMasa(c.id)===null)return;
+    if(q&&[c.nm,c.fan,c.bar,c.vend].map(normTxt).join(' ').indexOf(q)<0)return;
+    var l=normTxt(c.nm).charAt(0).toUpperCase()||'#';
+    if(l!==letra){letra=l;h+='<div style="position:sticky;top:0;background:var(--s2);padding:3px 10px;font-size:11px;font-weight:800;color:var(--cyan)">'+es(l)+'</div>';}
+    var v=gMasa.val[c.id];
+    h+='<div id="masaR_'+c.id+'" style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--border)">';
+    h+='<div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+es(c.nm)+'</div><div style="font-size:10.5px;color:var(--muted)">'+es(c.bar||'')+(c.vend?' · '+es(c.vend):'')+' · ahora <b style="color:'+(sal>0?'var(--red)':sal<0?'var(--cyan)':'var(--muted)')+'">'+plata(sal)+'</b></div><div id="masaD_'+c.id+'" style="font-size:10.5px"></div></div>';
+    h+='<input type="number" inputmode="numeric" placeholder="'+sal+'" value="'+(v!==undefined?es(String(v)):'')+'" oninput="setMasa(\''+c.id+'\',this.value)" style="width:96px;background:var(--s2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:6px;font-size:13px;text-align:right">';
+    h+='</div>';n++;
+  });
+  el.innerHTML=h||'<div class="empty">Ningún cliente coincide.</div>';
+  clientesMasa().forEach(function(c){if(gMasa.val[c.id]!==undefined)marcarFilaMasa(c.id);});
+  contarMasa();
+}
+function setMasa(cid,v){gMasa.val[cid]=v;marcarFilaMasa(cid);contarMasa();}
+function marcarFilaMasa(cid){
+  var d=document.getElementById('masaD_'+cid),row=document.getElementById('masaR_'+cid);if(!d)return;
+  var r=_valMasa(cid),dif=r===null?0:r-saldoDe(cid);
+  d.innerHTML=!dif?'':(dif>0?'<span style="color:var(--red);font-weight:700">Suma '+plata(dif)+' (pedido impago)</span>':'<span style="color:var(--green);font-weight:700">Resta '+plata(-dif)+'</span>');
+  if(row)row.style.background=dif?'rgba(34,211,238,.07)':'';
+}
+function contarMasa(){
+  var b=document.getElementById('masaBtn');if(!b)return;
+  var n=cambiosMasa().length;
+  b.textContent=n?'Guardar '+n+' cambio'+(n>1?'s':''):'Guardar cambios';
+}
+function guardarSaldosMasivo(){
+  if(!D.user||D.user.r!=='admin'){toast('Solo el administrador','err');return;}
+  var cs=cambiosMasa();
+  if(!cs.length){toast('No cambiaste ningún saldo','err');return;}
+  var nota=((document.getElementById('masaNota')||{}).value||'').trim();
+  if(!nota){toast('Poné el motivo: queda registrado en cada cuenta','err');return;}
+  var tipo=(document.querySelector('input[name="masaTipo"]:checked')||{}).value||'pago';
+  var f=((document.getElementById('masaFecha')||{}).value)||today();if(f>today())f=today();
+  var suma=cs.filter(function(x){return x.dif>0;}).reduce(function(t,x){return t+x.dif;},0);
+  var resta=cs.filter(function(x){return x.dif<0;}).reduce(function(t,x){return t-x.dif;},0);
+  if(!confirm('Vas a corregir '+cs.length+' saldo'+(cs.length>1?'s':'')+'.\nSuben: '+plata(suma)+' · Bajan: '+plata(resta)+(resta?' ('+(tipo==='pago'?'como pagos':'como ajustes')+')':'')+'\n\n¿Guardar?'))return;
+  var ok=0,err=0;
+  cs.forEach(function(x){
+    try{
+      var c=D.cli.find(function(y){return y.id===x.cid;}),ant=saldoDe(x.cid);
+      if(x.dif>0)aplicarImpago(x.cid,x.dif,'Corrección: '+nota);
+      else if(tipo==='ajuste')nuevoMovimiento(x.cid,'pago',-x.dif,'Ajuste (corrección con administración): '+nota,'',{ajuste:true,corr:true});
+      else nuevoMovimiento(x.cid,'pago',-x.dif,'Pago (corrección con administración): '+nota,'',{fecha:f,corr:true});
+      logEvento('venta',x.cid,c?c.nm:'','Saldo corregido (masivo): '+plata(ant)+' -> '+plata(x.real)+' · '+nota,'','');
+      ok++;
+    }catch(e){err++;debugLog('error','saldo masivo '+x.cid+': '+e.message);}
+  });
+  cMod();
+  toast(ok+' saldo'+(ok!==1?'s':'')+' corregido'+(ok!==1?'s':'')+(err?' · '+err+' con error':''),err?'err':'ok');
+  refrescarVistaActual();
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.8 — EL TEXTO DE UN PEDIDO GUARDADO LLEVA TODOS SUS RENGLONES
+// Antes el texto para WhatsApp de un pedido ya guardado se rearmaba contra el
+// catálogo actual, y los renglones que no se encontraban (pedidos tomados con
+// un catálogo anterior) se perdían sin aviso. Ahora sale de lo que el pedido
+// tiene guardado: cada renglón con la abreviación del catálogo actual si el
+// producto existe, y si no con la que se guardó. Nunca se saltea un renglón.
+// ═════════════════════════════════════════════════════════════════════
+var _lineasForzadas=null;
+function abrevActualDe(it){
+  var prod=productos().find(function(x){return x.id===it.id;}),sb=null;
+  if(prod){
+    sb=(prod.sab||[]).find(function(x){return (x.s||'')===(it.s||'');})||(prod.sab||[]).find(function(x){return (x.a||'')===(it.a||'');})||null;
+    if(!sb&&(prod.sab||[]).length===1)sb=prod.sab[0];
+  }else{
+    var m=buscarRenglonViejo(it);if(m){prod=m.p;sb=m.p.sab[m.i];}
+  }
+  if(sb&&sb.a)return sb.a;
+  if(it.a)return it.a;
+  return ((it.n||(prod&&prod.n)||'')+' '+(it.s||'')).trim();
+}
+function lineasDePedidoGuardado(p){
+  var orden=[],suma={};
+  (p.items||[]).forEach(function(it){
+    var q=Number(it.q||0);if(!q)return;
+    var ab=abrevActualDe(it);
+    var k=(it.fr?'F|'+(it.u||'')+'|':'C|')+ab;
+    if(suma[k]===undefined){suma[k]=0;orden.push({k:k,ab:ab,fr:!!it.fr,u:it.u||'',fu:it.fr?fuActualDe(it):''});}
+    suma[k]+=q;
+  });
+  return orden.map(function(o){
+    var q=suma[o.k];
+    if(o.fr)return q+' '+(o.fu?plu(o.fu,q):(o.u||'unidad'))+' '+o.ab;
+    return q+' '+o.ab;
+  });
+}
+function fuActualDe(it){
+  var prod=productos().find(function(x){return x.id===it.id;});
+  if(!prod){var m=buscarRenglonViejo(it);if(m)prod=m.p;}
+  var fq=prod?fracDe(prod):null;
+  return fq?fq.fu:'';
 }

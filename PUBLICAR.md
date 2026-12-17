@@ -1,3 +1,28 @@
+# CRM-Jorge — Versión 10.8 · El WhatsApp del pedido lleva todos los artículos
+
+**Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.8 - 17/12/2026**. Incluye todo lo de la 10.7.
+
+- Arreglado: al enviar por WhatsApp un pedido ya guardado (Ventas › Pedidos › abrir el pedido),
+  se perdían los renglones de productos cargados con un catálogo anterior (ej. bomboncitos surtido,
+  copas, cajas surtidas). Ahora el texto sale de lo que el pedido tiene guardado: todos los renglones,
+  con la abreviación del catálogo actual cuando el producto existe, y si no con la que se guardó.
+- Si un mismo artículo aparece dos veces en el pedido, sale sumado en un solo renglón.
+
+---
+
+# CRM-Jorge — Versión 10.7 · Edición masiva de saldos
+
+**Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.7 - 16/12/2026**. Incluye todo lo de la 10.6.
+
+- En **Deudores**, el admin tiene el botón **"Editar saldos en masa (A-Z)"**: todos los clientes por
+  orden alfabético (con letra separadora), buscador y "ver solo los que tienen saldo".
+- Escribís el saldo real solo en los que cambian; cada fila muestra cuánto suma o resta.
+- Se guarda todo junto con un motivo y una fecha. Si sube: último pedido impago. Si baja: pago
+  (o ajuste sin plata, a elección). Las estadísticas de venta no cambian. Cada cambio queda en la
+  cuenta y en el historial.
+
+---
+
 # CRM-Jorge — Versión 10.6 · Arreglo del pedido + latas + sin gluten surtido
 
 **Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.6 - 16/12/2026**.
