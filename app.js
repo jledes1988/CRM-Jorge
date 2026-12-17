@@ -4,7 +4,7 @@
 
 // Version de la app: actualizar en CADA entrega para poder verificar
 // que version tiene cargada cada dispositivo (login y Config > Debug)
-var VERSION='10.8 - 17/12/2026';
+var VERSION='10.9 - 17/12/2026';
 
 var ET=['Nuevo Prospecto','Contactado','Propuesta Enviada','Sin Respuesta','Negociacion','Cliente Activo'];
 var SA=['No Le Interesa','Perdido'];
@@ -1309,7 +1309,8 @@ function startApp(){
   try{migrarFraccionProductos();}catch(e){debugLog('error','fraccion de productos: '+e.message);}
   try{migrarPreciosSet26();}catch(e){debugLog('error','lista de precios: '+e.message);}
   try{migrarCatalogoPlanilla();}catch(e){debugLog('error','catalogo planilla: '+e.message);}
-  try{migrarCatalogoV2();}catch(e){debugLog('error','catalogo v2: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
+  try{migrarCatalogoV2();}catch(e){debugLog('error','catalogo v2: '+e.message);}
+  try{migrarPedidosAlCatalogo();}catch(e){debugLog('error','pedidos al catalogo: '+e.message);}       // lista de precios del 21/09/2026   // suma la fraccion al catalogo ya guardado
   try{sincronizarClientesConPedidos();}catch(e){debugLog('error','clientes con pedido: '+e.message);}
   try{revisarClientesInactivos();}catch(e){debugLog('error','regla de clientes inactivos: '+e.message);}
   setTimeout(function(){try{migrarProspeccionMiercoles();}catch(e){debugLog('error','prospeccion miercoles: '+e.message);}},3000);
@@ -12045,4 +12046,39 @@ function fuActualDe(it){
   if(!prod){var m=buscarRenglonViejo(it);if(m)prod=m.p;}
   var fq=prod?fracDe(prod):null;
   return fq?fq.fu:'';
+}
+
+// ═════════════════════════════════════════════════════════════════════
+// v10.9 — MIGRACIÓN DE PEDIDOS AL CATÁLOGO ACTUAL
+// Los pedidos guardados con un catálogo anterior se pasan al actual: cada
+// renglón queda apuntando al producto y la abreviación de hoy, así se pueden
+// abrir, editar y enviar como cualquier pedido nuevo. No cambia cantidades,
+// precios ni totales, y cada renglón guarda cómo estaba antes (orig). Lo que
+// no tiene equivalente en el catálogo queda como estaba y se informa.
+// Lo corre una vez el admin.
+// ═════════════════════════════════════════════════════════════════════
+function migrarPedidosAlCatalogo(){
+  if(!D.user||D.user.r!=='admin'||!CFG_CARGADA)return;
+  if((Number(D.cfg.pedidosCatalogoV)||0)>=1)return;
+  if((Number(D.cfg.catalogoPlanillaV)||0)<1)return; // primero el catálogo nuevo
+  if(!D.ped.length)return; // todavía no bajaron los pedidos: se intenta la próxima vez
+  var ids={};productos().forEach(function(p){ids[p.id]=1;});
+  var cambiados=0,renglones=0,sinEquiv={};
+  D.ped.forEach(function(p){
+    var toco=false;
+    (p.items||[]).forEach(function(it){
+      if(ids[it.id])return;
+      var m=buscarRenglonViejo(it);
+      if(!m){var k=(it.n||'')+(it.s?' '+it.s:'');sinEquiv[k]=(sinEquiv[k]||0)+1;return;}
+      var sb=m.p.sab[m.i]||{};
+      if(!it.orig)it.orig={id:it.id,n:it.n,s:it.s,a:it.a};
+      it.id=m.p.id;it.n=m.p.n;it.s=sb.s||'';it.a=sb.a||'';
+      toco=true;renglones++;
+    });
+    if(toco){fsSetPedido(p);cambiados++;}
+  });
+  D.cfg.pedidosCatalogoV=1;fsSetConfig({pedidosCatalogoV:1});
+  var se=Object.keys(sinEquiv);
+  logEvento('sistema','','','Pedidos pasados al catálogo actual: '+cambiados+' pedidos, '+renglones+' renglones'+(se.length?'. Sin equivalente: '+se.join(', '):''),'','');
+  if(cambiados||se.length)toast(cambiados+' pedido'+(cambiados!==1?'s':'')+' pasado'+(cambiados!==1?'s':'')+' al catálogo actual'+(se.length?' · '+se.length+' artículo'+(se.length>1?'s':'')+' sin equivalente (ver Historial)':''),'ok');
 }

@@ -1,3 +1,16 @@
+# CRM-Jorge — Versión 10.9 · Pedidos viejos pasados al catálogo actual
+
+**Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.9 - 17/12/2026**. Incluye todo lo de la 10.8.
+**Entrá una vez como JL**: aparece un aviso con cuántos pedidos se actualizaron.
+
+- Los pedidos guardados con un catálogo anterior se pasan al catálogo actual: cada artículo queda
+  apuntando al producto y la abreviación de hoy, así se pueden abrir, editar y enviar sin perder nada.
+- No cambian cantidades, precios, totales, deudas ni estadísticas. Cada artículo guarda cómo estaba antes.
+- Los artículos que ya no existen en el catálogo (ej. Copa Almendras) quedan como estaban, siguen
+  saliendo en el WhatsApp y se listan en Config › Historial.
+
+---
+
 # CRM-Jorge — Versión 10.8 · El WhatsApp del pedido lleva todos los artículos
 
 **Cambiaron `app.js` y `sw.js`.** En el login tiene que decir **10.8 - 17/12/2026**. Incluye todo lo de la 10.7.
